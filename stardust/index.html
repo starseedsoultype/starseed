@@ -475,7 +475,7 @@ function renderTable(){
   const faces=[S.hero?img.hero(S.hero.slug):img.back('hero'),S.sit?img.sit(S.sit):img.back('sit'),S.res&&S.res.keep?img.res(S.res.keep):img.back('res'),S.gift?img.res(S.gift.id):img.back('res')];
   $('grid').innerHTML=faces.map((f,i)=>{
     let c='';if(i<3){if(i===st)c='now';else if(i>st)c='sleep';}else c=S.gift?'':'wait';
-    return `<button class="slot ${c}" data-i="${i}"><div class="face"><img src="${f}" alt=""></div><label>${L[i]}</label></button>`;}).join('');
+    return `<button class="slot ${c}" data-i="${i}"><div class="face"><img src="${f}" alt=""${i===0&&S.hero&&S.hero.turn?' style="transform:rotate(180deg)"':''}></div><label>${L[i]}</label></button>`;}).join('');
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>openSlot(+b.dataset.i));
   $('tableHint').innerHTML=st===3&&S.res.given===false?t('res2'):t('hint')[st];
   const f=$('tableFoot');
@@ -643,7 +643,7 @@ function codeEntry(){
 function storyCards(){return [img.hero(S.hero.slug),img.sit(S.sit),img.res(S.res.keep),S.gift?img.res(S.gift.id):img.back('res')];}
 function renderStory(){
   if(!S.hero)return;
-  $('storyGrid').innerHTML=storyCards().map((s,i)=>`<button class="c" data-i="${i}"><div class="face"><img src="${s}" alt=""></div><label>${t('cardStory')[i]}</label></button>`).join('');
+  $('storyGrid').innerHTML=storyCards().map((s,i)=>`<button class="c" data-i="${i}"><div class="face"><img src="${s}" alt=""${i===0&&S.hero&&S.hero.turn?' style="transform:rotate(180deg)"':''}></div><label>${t('cardStory')[i]}</label></button>`).join('');
   $('storyGrid').querySelectorAll('.c').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===3&&!S.gift)return;openView(['hero','sit','res','gift'][i]);});
   const a=$('scanA');a.href=SCAN[S.lang];a.textContent=SCAN[S.lang].replace('https://www.','');
 }
@@ -657,7 +657,7 @@ async function buildStory(){
   const ims=await Promise.all(storyCards().map(s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s;})));
   const gy=205,ch=(H-180-gy-26)/2,cw=ch*0.6364,gx=(W-cw*2-30)/2;
   ims.forEach((im,i)=>{const cx=gx+(i%2)*(cw+30),cy=gy+Math.floor(i/2)*(ch+26);if(!im)return;
-    x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,18);x.clip();const r=Math.max(cw/im.width,ch/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,cx+(cw-w)/2,cy+(ch-h)/2,w,h);x.restore();});
+    x.save();x.beginPath();x.roundRect(cx,cy,cw,ch,18);x.clip();if(i===0&&S.hero&&S.hero.turn){x.translate(cx+cw/2,cy+ch/2);x.rotate(Math.PI);x.translate(-(cx+cw/2),-(cy+ch/2));}const r=Math.max(cw/im.width,ch/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,cx+(cw-w)/2,cy+(ch-h)/2,w,h);x.restore();});
   const bottom=H-140;
   // link + QR
   const url=SCAN[S.lang],q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),qs=110,cell=qs/n,qx=W-80-qs-16,qy=bottom+10;
