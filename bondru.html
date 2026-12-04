@@ -385,8 +385,12 @@ const VIEW_URL = 'https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/origin-v
 async function loadBond(a, b) {
   const r = await fetch(VIEW_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ bond:[a, b], set:'ru' }) });
   if (!r.ok) throw new Error('bond failed');
-  return r.json();
+  const v = await r.json();
+  if (v && VERDICT_RU[v.verdict]) v.verdict = VERDICT_RU[v.verdict];
+  return v;
 }
+// connection names as they read on the site now (the server still sends the older ones)
+const VERDICT_RU = { 'Близнецы частоты':'Близнецы', 'Звёзды-близнецы':'Двойные звёзды' };
 
 function blendColors(axes) {
   let r=0,g=0,b=0;
@@ -532,8 +536,8 @@ function drawCrystalOnContextRotated(ctx, type, cx, cy, scale, globalAlpha, rota
 
 // ── CERTIFICATE (story image built in the browser, nothing leaves the page) ──
 const CERT_LINES = {
-  'Близнецы частоты': 'Между ними закрыто каждое место.',
-  'Звёзды-близнецы': 'Мгновенное узнавание, и каждый питает самое нежное место другого.',
+  'Близнецы': 'Между ними закрыто каждое место.',
+  'Двойные звёзды': 'Мгновенное узнавание, и каждый питает самое нежное место другого.',
   'Космический поток': 'Что один знает наверняка, другой принимает целиком.',
   'Зеркальные порталы': 'Каждый видит себя яснее рядом с другим.',
   'Небесный наставник': 'Связь, в которой кто-то всегда растёт.',
