@@ -21,6 +21,23 @@
 <style>
 /* six menu items: below 1060px the menu folds into the button */
 @media (min-width:721px) and (max-width:1060px){.nav{display:none;position:absolute;top:100px;left:0;right:0;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:14px 24px;border-top:1px solid var(--line)}.menu-btn{display:block}}
+.samples{max-width:950px;margin:0 auto 48px;padding:0 0 48px;border-bottom:1px solid #2a3442}
+.samples-title{font-size:32px;font-weight:500;color:var(--text);line-height:1.2;margin-bottom:10px}
+.samples-lead{font-size:18px;line-height:1.5;color:var(--muted);margin-bottom:32px;max-width:620px}
+.samples-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sample{display:block;color:var(--text)}
+.sample:hover{text-decoration:none}
+.sample-pages{position:relative;display:block;aspect-ratio:1/1;margin:0 18px 18px 0}
+.sample-pages img{position:absolute;width:86%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 14px 30px -16px rgba(14,42,77,.45),0 0 0 1px #e6edf5;transition:transform .25s}
+.sample-pages img:nth-child(1){right:0;top:0;transform:rotate(4deg)}
+.sample-pages img:nth-child(2){right:7%;top:3%;transform:rotate(2deg)}
+.sample-pages img:nth-child(3){left:0;bottom:0}
+.sample:hover .sample-pages img:nth-child(1){transform:rotate(7deg) translateX(8px)}
+.sample:hover .sample-pages img:nth-child(2){transform:rotate(3.5deg) translateX(4px)}
+.sample b{display:block;font-size:20px;font-weight:500;color:var(--blue);line-height:1.3}
+.sample small{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.sample-open{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+@media (max-width:720px){.samples-grid{grid-template-columns:1fr;gap:36px}.samples-title{font-size:26px}.sample-pages{max-width:340px}}
 </style>
 </head>
 <body>
@@ -138,6 +155,24 @@
         <p class="dv-type" data-l="en">Mirror Portals</p>
         <p class="dv-sub" data-ru="Одна из 300 парных связей">One of 300 pair readings</p>
       </div></div>
+    </div>
+    <div class="samples" data-l="ru">
+      <h3 class="samples-title">Примеры разборов</h3>
+      <p class="samples-lead">Так выглядит полный PDF-разбор звёздного типа. Откройте любой пример и прочитайте целиком.</p>
+      <div class="samples-grid">
+        <a class="sample" href="readings/sirius.pdf" target="_blank" rel="noopener">
+          <span class="sample-pages"><img src="readings/sirius-2.jpg" alt="" loading="lazy"><img src="readings/sirius-1.jpg" alt="" loading="lazy"><img src="readings/sirius-0.jpg" alt="Разбор: Сириусианка" loading="lazy"></span>
+          <b>Сириусианка</b><small>Как любовь меняет масштаб жизни</small><span class="sample-open">Открыть PDF · 8 страниц</span>
+        </a>
+        <a class="sample" href="readings/epsilon-eridani.pdf" target="_blank" rel="noopener">
+          <span class="sample-pages"><img src="readings/epsilon-eridani-2.jpg" alt="" loading="lazy"><img src="readings/epsilon-eridani-1.jpg" alt="" loading="lazy"><img src="readings/epsilon-eridani-0.jpg" alt="Разбор: Эпсилон Эридана" loading="lazy"></span>
+          <b>Эпсилон Эридана</b><small>Ясность мышления и точность воплощения</small><span class="sample-open">Открыть PDF · 14 страниц</span>
+        </a>
+        <a class="sample" href="readings/zeta-reticuli.pdf" target="_blank" rel="noopener">
+          <span class="sample-pages"><img src="readings/zeta-reticuli-2.jpg" alt="" loading="lazy"><img src="readings/zeta-reticuli-1.jpg" alt="" loading="lazy"><img src="readings/zeta-reticuli-0.jpg" alt="Разбор: Зета Ретикулянка" loading="lazy"></span>
+          <b>Зета Ретикулянка</b><small>Тихое знание и разбор отношений</small><span class="sample-open">Открыть PDF · 21 страница</span>
+        </a>
+      </div>
     </div>
     <div class="vstep">
       <div class="vstep-text">
