@@ -1,0 +1,233 @@
+[
+ {
+  "file": "andromedan-man-expressions.webp",
+  "type": "andromedan",
+  "kind": "sheet",
+  "alt": "Six facial expressions of an Andromedan man from the StarSeedSoul saga",
+  "kb": 71
+ },
+ {
+  "file": "andromedan-man-portrait.webp",
+  "type": "andromedan",
+  "kind": "portrait",
+  "alt": "Portrait of an Andromedan man by a starship window",
+  "kb": 32
+ },
+ {
+  "file": "andromedan-man-front-profile.webp",
+  "type": "andromedan",
+  "kind": "sheet",
+  "alt": "Andromedan man, front and side view",
+  "kb": 27
+ },
+ {
+  "file": "andromedan-woman-expressions.webp",
+  "type": "andromedan",
+  "kind": "sheet",
+  "alt": "Six facial expressions of an Andromedan woman from the StarSeedSoul saga",
+  "kb": 74
+ },
+ {
+  "file": "andromedan-woman-portrait.webp",
+  "type": "andromedan",
+  "kind": "portrait",
+  "alt": "Portrait of an Andromedan woman, the heroine of the StarSeedSoul saga",
+  "kb": 32
+ },
+ {
+  "file": "andromedan-woman-front-profile.webp",
+  "type": "andromedan",
+  "kind": "sheet",
+  "alt": "Andromedan woman, front and side view",
+  "kb": 26
+ },
+ {
+  "file": "andromedan-weightless-room.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "An Andromedan woman floating in her weightless room among books, stars and soft things",
+  "kb": 78
+ },
+ {
+  "file": "andromeda-world-2.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "The world of Andromeda: a domed observatory and a portal arch under a spiral galaxy",
+  "kb": 34
+ },
+ {
+  "file": "andromeda-world.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "Andromedan engineers building a portal arch next to a telescope under a spiral galaxy",
+  "kb": 125
+ },
+ {
+  "file": "andromedan-home-and-portal.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "A weightless Andromedan home and the opening of a portal, in four frames",
+  "kb": 51
+ },
+ {
+  "file": "andromedan-portal-match-contrast.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "An Andromedan woman strikes a match to open a portal",
+  "kb": 46
+ },
+ {
+  "file": "andromedan-portal-match.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "An Andromedan woman strikes an ordinary match, the first step of opening a portal",
+  "kb": 31
+ },
+ {
+  "file": "andromedan-portal-throw-contrast.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "An Andromedan woman throws the burning match onto the ground",
+  "kb": 42
+ },
+ {
+  "file": "andromedan-portal-throw.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "Two Andromedans watch the burning match fly toward the ground",
+  "kb": 25
+ },
+ {
+  "file": "andromedan-portal-to-atlantis.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "A portal of fire opens onto Atlantis and an Andromedan woman steps through",
+  "kb": 55
+ },
+ {
+  "file": "andromedan-portal-crossing.webp",
+  "type": "andromedan",
+  "kind": "scene",
+  "alt": "An Andromedan woman walks through a glowing portal",
+  "kb": 31
+ },
+ {
+  "file": "andromedan-portal-pov-ru.webp",
+  "type": "andromedan",
+  "kind": "scene-ru-text",
+  "alt": "The portal to Atlantis seen through the eyes of an Andromedan woman (Russian interface text)",
+  "kb": 86
+ },
+ {
+  "file": "arcturian-man-card-ru.webp",
+  "type": "arcturian",
+  "kind": "card-ru",
+  "alt": "Arcturian man, StarSeedSoul portrait card (Russian text)",
+  "kb": 53
+ },
+ {
+  "file": "lemurian-woman-card-ru.webp",
+  "type": "lemurian",
+  "kind": "card-ru",
+  "alt": "Lemurian woman, StarSeedSoul portrait card (Russian text)",
+  "kb": 54
+ },
+ {
+  "file": "pleiadian-man-card-ru.webp",
+  "type": "pleiadian",
+  "kind": "card-ru",
+  "alt": "Pleiadian man, StarSeedSoul portrait card (Russian text)",
+  "kb": 56
+ },
+ {
+  "file": "siriusian-woman-card.webp",
+  "type": "siriusian",
+  "kind": "card-en",
+  "alt": "Siriusian woman, StarSeedSoul portrait card",
+  "kb": 53
+ },
+ {
+  "file": "siriusian-woman-card-ru.webp",
+  "type": "siriusian",
+  "kind": "card-ru",
+  "alt": "Siriusian woman, StarSeedSoul portrait card (Russian text)",
+  "kb": 61
+ },
+ {
+  "file": "epsilon-eridan-woman-card.webp",
+  "type": "epsilon-eridan",
+  "kind": "card-en",
+  "alt": "Epsilon Eridan woman, StarSeedSoul portrait card",
+  "kb": 56
+ },
+ {
+  "file": "epsilon-eridan-woman-expressions.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Six facial expressions of an Epsilon Eridan woman",
+  "kb": 56
+ },
+ {
+  "file": "epsilon-eridan-man-expressions.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Six facial expressions of an Epsilon Eridan man",
+  "kb": 43
+ },
+ {
+  "file": "epsilon-eridan-woman-dress-expressions.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Six facial expressions of an Epsilon Eridan woman in a long dress",
+  "kb": 51
+ },
+ {
+  "file": "epsilon-eridan-woman-portrait.webp",
+  "type": "epsilon-eridan",
+  "kind": "portrait",
+  "alt": "Portrait of an Epsilon Eridan woman with amber eyes",
+  "kb": 27
+ },
+ {
+  "file": "epsilon-eridan-man-portrait.webp",
+  "type": "epsilon-eridan",
+  "kind": "portrait",
+  "alt": "Portrait of an Epsilon Eridan man",
+  "kb": 22
+ },
+ {
+  "file": "epsilon-eridan-woman-dress-portrait.webp",
+  "type": "epsilon-eridan",
+  "kind": "portrait",
+  "alt": "Portrait of an Epsilon Eridan woman in a long dress with a crescent clasp",
+  "kb": 25
+ },
+ {
+  "file": "epsilon-eridan-man-front-profile.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Epsilon Eridan man, front and side view",
+  "kb": 18
+ },
+ {
+  "file": "epsilon-eridan-woman-front-profile.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Epsilon Eridan woman, front and side view",
+  "kb": 17
+ },
+ {
+  "file": "epsilon-eridan-woman-dress-front-profile.webp",
+  "type": "epsilon-eridan",
+  "kind": "sheet",
+  "alt": "Epsilon Eridan woman in a long dress, front and side view",
+  "kb": 24
+ },
+ {
+  "file": "epsilon-eridan-woman-crystal.webp",
+  "type": "epsilon-eridan",
+  "kind": "scene",
+  "alt": "An Epsilon Eridan woman draws a glowing crystal toward her hand with thought",
+  "kb": 28
+ }
+]

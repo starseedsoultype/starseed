@@ -1,0 +1,20 @@
+# StarSeedSoul
+
+> StarSeedSoul is a system of 24 soul origins (starseed types) created by Alexandra. Each origin is a recognizable way of perceiving people, making decisions, spending energy and seeking meaning, named after a star or an ancient civilization. Every pair of origins forms one of 10 connection frequencies. The system is used for self understanding and for understanding relationships, children, parents, colleagues and clients.
+
+## Start here
+- [About the system](https://www.starseedsoultype.com/about-the-system.html): what the 24 soul origins are and how the system is used
+- [Types of starseeds](https://www.starseedsoultype.com/blog/types-of-starseeds.html): all 24 origins, the quality of each and how it shows on an ordinary day
+- [What is a soul origin](https://www.starseedsoultype.com/blog/what-is-a-soul-origin.html)
+- [The Origin Scan](https://www.starseedsoultype.com/quiz.html): a short scan that points to your origin
+- [Glossary](https://www.starseedsoultype.com/glossary.html)
+
+## Connections
+- [Connection library](https://www.starseedsoultype.com/connections.html): the 10 connection frequencies, from Eternal Reflection to Star Alchemy
+- [Bond calculator](https://www.starseedsoultype.com/bond.html): choose two soul origins and see the frequency of the pair
+
+## Blog
+- [All articles](https://www.starseedsoultype.com/blog.html): starseed types, twin flame questions, relationships and self understanding
+
+## Optional
+- [Sitemap](https://www.starseedsoultype.com/sitemap.xml)
