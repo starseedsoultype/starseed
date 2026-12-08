@@ -155,7 +155,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;pointer-events:none}
 .desc.on{transform:none}
 .desc h4{font-size:26px;font-weight:400;letter-spacing:.08em;color:var(--lime);margin-bottom:8px}
 .desc p{font-size:19px;font-weight:300;line-height:1.55;color:var(--ice-soft)}
-.view-foot{position:relative;z-index:3;padding-top:10px}
+.view-foot{position:relative;z-index:3;padding-top:10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#notMine{display:none}#view.gift #notMine{display:inline}
 .swipe-hint{cursor:pointer;height:40px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ice);opacity:.7;letter-spacing:.04em}
 .swipe-hint::before{content:"";width:9px;height:9px;border-left:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);margin-right:10px;margin-top:5px}
 .swipe-hint.down::before{transform:rotate(225deg);margin-top:-5px}
@@ -282,7 +283,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;pointer-events:none}
   </div>
   <div class="swipe-hint" id="swipeHint"></div>
   <div class="desc" id="desc"><h4 id="descH"></h4><p id="descP"></p></div>
-  <div class="view-foot"><button class="btn" id="viewNext" data-t="giftOk"></button></div>
+  <div class="view-foot"><button class="btn" id="viewNext" data-t="giftOk"></button><button class="small-link" id="notMine" data-t="notMine"></button></div>
 </div>
 
 <!-- situations -->
@@ -351,7 +352,7 @@ ru:{title:'Мы —<b>звёздная пыль</b>',welcomeSub:'В тебе с�
  swipeUp:'Смахни вверх',swipeDown:'Смахни вниз',thisMine:'Это моя',
  res1:'Открой обе карты',res2:'Одну оставь себе, другую подари',keep:'Оставляю себе',
  giftH:'Подари эту карту',giftP:'Покажи QR тому, кому она сейчас нужнее, или отправь ссылкой.',sendLink:'Отправить ссылкой',orCode:'или продиктуй код',given:'Подарено',
- giftFrom:n=>'Тебе подарок'+(n?'<small>Дарит: '+n+'</small>':''),giftOk:'На стол',alreadyGift:'У тебя уже есть подарок, пусть эту карту получит кто-то другой.',
+ giftFrom:n=>'Тебе подарок'+(n?'<small>Дарит: '+n+'</small>':''),giftOk:'На стол',notMine:'Это не мне',notMineQ:'Убрать этот подарок? Место «Подарок» снова будет ждать.',giftAgain:'Показать подарок ещё раз',alreadyGift:'У тебя уже есть подарок, пусть эту карту получит кто-то другой.',
  codeH:'Тебе ещё подарят',codeP:'Если тебе продиктовали код, введи его здесь.',codeGo:'Принять',badCode:'Такого кода нет',
  collect:'Собрать историю',storyH:'Твоя история',save:'Сохранить картинку',scanLine:'Узнай свой звёздный тип:',toTable:'Вернуться к столу',
  newGame:'Новая игра',newGameQ:'Начать новую игру? Карты этой игры исчезнут.',
@@ -368,7 +369,7 @@ en:{title:'We Are<b>Stardust</b>',welcomeSub:'Within you is a light<br>that has 
  swipeUp:'Swipe up',swipeDown:'Swipe down',thisMine:'This is mine',
  res1:'Open both cards',res2:'Keep one, give the other',keep:'I keep this',
  giftH:'Give this card',giftP:'Show the QR to the person who needs it most right now, or send a link.',sendLink:'Send a link',orCode:'or say the code',given:'Given',
- giftFrom:n=>'A gift for you'+(n?'<small>From: '+n+'</small>':''),giftOk:'To the table',alreadyGift:'You already have a gift. Let someone else receive this card.',
+ giftFrom:n=>'A gift for you'+(n?'<small>From: '+n+'</small>':''),giftOk:'To the table',notMine:'Not for me',notMineQ:'Remove this gift? The Gift place will wait again.',giftAgain:'Show the gift again',alreadyGift:'You already have a gift. Let someone else receive this card.',
  codeH:'A gift is on its way',codeP:'If someone told you a code, enter it here.',codeGo:'Accept',badCode:'No such code',
  collect:'Build the story',storyH:'Your story',save:'Save the picture',scanLine:'Discover your star type:',toTable:'Back to the table',
  newGame:'New game',newGameQ:'Start a new game? The cards of this game will disappear.',
@@ -425,6 +426,7 @@ function overlay(id,on){
 }
 function syncClose(){const any=[...document.querySelectorAll('.overlay')].some(o=>o.classList.contains('on'));$('closeBtn').classList.toggle('on',any);}
 $('viewNext').onclick=()=>$('closeBtn').onclick();
+$('notMine').onclick=()=>{if(!confirm(t('notMineQ')))return;delete S.gift;save();$('closeBtn').onclick();};
 $('closeBtn').onclick=()=>{
   if($('picker').classList.contains('on')){$('picker').classList.remove('on');return;}
   document.querySelectorAll('.overlay.on').forEach(o=>overlay(o.id,false));viewKind=null;renderTable();};
@@ -479,7 +481,8 @@ function renderTable(){
   $('grid').querySelectorAll('.slot').forEach(b=>b.onclick=()=>openSlot(+b.dataset.i));
   $('tableHint').innerHTML=st===3&&S.res.given===false?t('res2'):t('hint')[st];
   const f=$('tableFoot');
-  f.innerHTML=(st===3?`<button class="btn" id="collectBtn">${t('collect')}</button>`:'')+`<button class="small-link" id="newGame">${t('newGame')}</button>`;
+  f.innerHTML=(st===3?`<button class="btn" id="collectBtn">${t('collect')}</button>`:'')+(S.res&&S.res.given?`<button class="small-link" id="giftAgain">${t('giftAgain')}</button>`:'')+`<button class="small-link" id="newGame">${t('newGame')}</button>`;
+  if($('giftAgain'))$('giftAgain').onclick=()=>giftStart();
   if(st===3)$('collectBtn').onclick=()=>{show('story');renderStory();};
   $('newGame').onclick=()=>{if(confirm(t('newGameQ'))){const l=S.lang,n=S.name;S={lang:l,name:n,tut:1};save();renderTable();}};
 }
@@ -538,6 +541,7 @@ function openView(kind,first){
   $('swipeHint').className='swipe-hint';$('swipeHint').textContent=t('swipeUp');
   $('tapHint').classList.toggle('on',isHero&&!S.hero.tapped);
   if(isHero){fillDesc();v.classList.remove('bounce');if(first||!S.hero.tapped){void v.offsetWidth;v.classList.add('bounce');}}
+  $('view').classList.toggle('gift',kind==='gift');
   overlay('view',true);
 }
 function fillDesc(){if(!S.hero)return;const h=HEROES[S.hero.slug];$('descH').textContent=S.lang==='ru'?h.ru:h.en;$('descP').textContent=S.lang==='ru'?h.dru:h.den;}
