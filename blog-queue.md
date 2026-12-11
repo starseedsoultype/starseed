@@ -23,6 +23,7 @@ To change the order, move lines. To skip an article, delete its line.
 - [x] twin-flame-dreams-meaning | Twin Flame Dreams: What They Mean | What do dreams about my twin flame mean?
 - [x] pleiadian-starseed | Pleiadian Starseed: Traits, Myths and the Real Pattern | What are the traits of a Pleiadian starseed? / What do the stories say about Pleiadian starseeds? / How do I know if I am a Pleiadian starseed? / What is hard for Pleiadian starseeds? | TYPE: Pleiadian
 - [x] what-is-my-shadow-side | What Is My Shadow Side, and How Do I See It? | What is my shadow side? / How do I find my shadow self? / Why do other people's traits annoy me so much?
+- [x] arcturian-starseed | Arcturian Starseed: Traits, Myths and the Real Pattern | What are the traits of an Arcturian starseed? / What do the stories say about Arcturian starseeds? / How do I know if I am an Arcturian starseed? / What is hard for Arcturian starseeds? | TYPE: Arcturian
 
 ## Queue
 Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
@@ -32,7 +33,6 @@ Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
 - Twin flame articles: keep the connection-frequency section and the Bond box.
 - Never expose the typology mechanics.
 
-- [ ] arcturian-starseed | Arcturian Starseed: Traits, Myths and the Real Pattern | What are the traits of an Arcturian starseed? / What do the stories say about Arcturian starseeds? / How do I know if I am an Arcturian starseed? / What is hard for Arcturian starseeds? | TYPE: Arcturian
 - [ ] twin-flame-telepathy | Twin Flame Telepathy: Why You Feel Them in Silence | Why do I feel connected even when we are not speaking? / Is telepathy between twin flames real?
 - [ ] signs-you-are-a-starseed | Signs You Are a Starseed, and Which Ones Actually Tell You Something | What are the signs that you are a starseed? / Am I a starseed? / Which starseed signs are real?
 - [ ] why-do-i-feel-different-from-everyone | Why Do I Feel So Different From Everyone Around Me? | Why do I feel so different from everyone? / Why do I feel like I do not belong anywhere? / Is something wrong with me or am I just wired differently?
