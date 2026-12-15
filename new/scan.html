@@ -153,7 +153,7 @@ function render(fresh){
   const items=screen.kind==='theme'?screen.free.map(p=>[screen.t,p]):screen.ts.map(t=>[t,screen.p]);
   const key=screen.kind+':'+items.map(x=>x.join('.')).join(',');
   if(!layout[key])layout[key]=shuffle(items.map((_,i)=>i));
-  const tile=([t,p])=>`<button class="pic" data-t="${t}" data-p="${p}"><span class="pic-img"><img src="scan-pic/${THEMES[t].k}-${p+1}.png" alt="" onerror="this.remove()"></span><span class="pic-cap">${esc(THEMES[t][RU?'ru':'en'][p])}</span></button>`;
+  const tile=([t,p])=>`<button class="pic" data-t="${t}" data-p="${p}"><span class="pic-img"><img src="scan-pic/${THEMES[t].k}-${p+1}.jpg" alt="" onerror="this.remove()"></span><span class="pic-cap">${esc(THEMES[t][RU?'ru':'en'][p])}</span></button>`;
   const first=!redo.length&&hist.length<4;
   $('count').textContent=first?(hist.length+1)+' / 4':'';
   document.querySelector('#bar i').style.width=Math.round(Object.keys(chosen).length/4*100)+'%';
