@@ -251,7 +251,7 @@ function result(){
     <div class="res-card"><h2>Your Creative Force</h2><p>${esc(plain(o.creative))}</p></div>
     <div class="res-card"><h2>Your Growth Edge</h2><p>${esc(plain(o.growth))}</p></div>
   </div>
-  <div class="gift"><h2>Your full reading is ready</h2><p>An 11-page PDF written for your Origin, to keep and return to.</p><a class="btn btn-lime big" id="pdf" href="${pdfLink(o.name)}">Download your Full Origin Reading</a></div>
+  <div class="gift"><h2>Your full reading is ready</h2><p>A PDF written for your Origin, to keep and return to.</p><a class="btn btn-lime big" id="pdf" href="${pdfLink(o.name)}">Download your Full Origin Reading</a></div>
   ${bondHTML(o.name)}
   <div class="res-end"><button class="back" id="again">Begin again</button></div>`;
   $('pdf').onclick=e=>{e.preventDefault();ev('ss_origin_clicked_gumroad');const u=e.currentTarget.href;setTimeout(()=>location.href=u,LIVE?600:0);};
