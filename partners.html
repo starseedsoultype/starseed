@@ -11,221 +11,58 @@
 </script>
 <!-- TikTok Pixel (consent aware, see tiktok.js) -->
 <script src="/tiktok.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Partner Program · Starseed Soul</title>
 <meta name="description" content="Share the Origin Scanner with your audience. They get 10% off their Full Origin Reading, you earn $6 for every confirmed paid Full Origin Reading.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@200;300;400&display=swap">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg: #0A0A0A; --bg2: #111111; --bg3: #161616;
-  --border: rgba(201,169,110,0.08); --border2: rgba(201,169,110,0.18);
-  --text: #E8E4DF; --text2: #C9C1B8; --text3: #7A7672; --text4: #5F5A55;
-  --gold: #C9A96E; --gold2: #E8D5A8; --red: #ff5544;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'Inter', -apple-system, sans-serif;
-}
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg); color: var(--text);
-  font-family: var(--sans); font-weight: 300;
-  -webkit-font-smoothing: antialiased; line-height: 1.7;
-}
-.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-section { padding: 64px 0; border-top: 1px solid var(--border); }
-.eyebrow { font-size: 10px; letter-spacing: 5px; color: var(--text4); text-transform: uppercase; margin-bottom: 20px; }
-h1, h2 { font-family: var(--serif); font-weight: 300; color: var(--text); }
-h1 { font-size: 40px; letter-spacing: 6px; text-transform: uppercase; line-height: 1.25; margin-bottom: 24px; }
-h2 { font-size: 26px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 28px; }
-p { font-size: 14px; color: var(--text3); }
-.lead { font-family: var(--serif); font-size: 21px; color: var(--text2); line-height: 1.7; letter-spacing: 0.3px; }
-.divider { width: 1px; height: 60px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); margin: 36px auto; }
-.btn {
-  display: inline-block; padding: 14px 44px; border: 1px solid rgba(201,169,110,0.35);
-  background: transparent; color: var(--gold); text-decoration: none; cursor: pointer;
-  font-family: var(--sans); font-weight: 300; font-size: 11px; letter-spacing: 4px;
-  text-transform: uppercase; transition: all 0.3s;
-}
-.btn:hover { background: rgba(201,169,110,0.06); border-color: var(--gold); }
-.btn-ghost { border-color: rgba(255,255,255,0.12); color: var(--text2); }
-.btn-orange { background: #FF7A1F; border-color: #FF7A1F; color: #140A02; font-weight: 400; }
-.btn-orange:hover { background: #FF8F3F; border-color: #FF8F3F; }
-.bright-note { font-size: 12px; color: #F2B07A; letter-spacing: 0.3px; margin: 14px auto 0; max-width: 380px; line-height: 1.6; }
-.gallery { text-align: center; }
-.gallery .lead { margin-bottom: 32px; }
-.carousel { position: relative; margin: 0 -16px; }
-.track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.track::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 68%; max-width: 300px; scroll-snap-align: center; margin: 0; }
-.slide img { width: 100%; height: auto; display: block; border: 1px solid var(--border2); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
-.slide figcaption { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text3); margin-top: 12px; }
-.car-btn { position: absolute; top: 42%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(201,169,110,0.4); background: rgba(10,10,10,0.8); color: var(--gold); font-size: 22px; line-height: 1; cursor: pointer; }
-.car-prev { left: 8px; } .car-next { right: 8px; }
-.car-btn:hover { border-color: var(--gold); }
-.dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-.dots button { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: var(--border2); cursor: pointer; }
-.dots button.on { background: #FF7A1F; }
-@media (min-width: 700px) { .carousel { margin: 0; } .slide { flex-basis: 260px; } }
-.flip { all: unset; display: block; position: relative; width: 100%; aspect-ratio: 800 / 1131; perspective: 1200px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.flip:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
-.face.front img { width: 100%; height: 100%; object-fit: cover; }
-.face.back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; padding: 28px 22px; text-align: center;
-  background: radial-gradient(120% 80% at 50% 30%, #1d1630 0%, #0b0913 70%); border: 1px solid rgba(201,169,110,0.35); box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
-.flip.on .front { transform: rotateY(-180deg); }
-.flip.on .back { transform: rotateY(0deg); }
-.back-eye { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
-.back-quote { font-family: var(--serif); font-size: 22px; line-height: 1.45; color: var(--text); }
-.back-hint { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text4); }
-.love-slide { position: relative; }
-.love-slide img { aspect-ratio: 900 / 1350; object-fit: cover; }
-.love-over { position: absolute; left: 1px; right: 1px; bottom: 1px; top: 40%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 20px 18px;
-  background: linear-gradient(to bottom, transparent, rgba(5,4,10,0.92) 45%); text-align: left; }
-.love-quote { font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--text); }
-.love-name { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
-.love-end { display: flex; }
-.love-end-in { width: 100%; aspect-ratio: 900 / 1350; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 24px; text-align: center;
-  border: 1px solid rgba(201,169,110,0.35); background: radial-gradient(120% 80% at 50% 30%, #1d1630 0%, #0b0913 70%); }
-.love-end-title { font-family: var(--serif); font-size: 28px; color: var(--text); }
-.love-end-text { font-size: 13px; color: var(--text3); line-height: 1.7; }
-.love-end .btn { padding: 14px 18px; letter-spacing: 2px; font-size: 10px; }
-.story-sec { text-align: center; }
-.story-wrap { display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-.story-controls { flex: 1 1 220px; max-width: 260px; text-align: left; }
-.story-pick { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text2); }
-.story-pick .car-btn { position: static; transform: none; }
-.phone { position: relative; width: 250px; aspect-ratio: 9 / 16; border-radius: 30px; overflow: hidden; border: 6px solid #1c1c1c; box-shadow: 0 0 0 1px rgba(201,169,110,0.25), 0 20px 60px rgba(0,0,0,0.7); background: #000; text-align: left; }
-.phone #story-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
-.phone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 25%, transparent 38%, rgba(0,0,0,0.88) 70%); }
-.phone-top { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 2; display: flex; align-items: center; gap: 8px; font-size: 11px; color: #fff; font-weight: 400; flex-wrap: wrap; }
-.ph-bar { flex-basis: 100%; height: 2px; background: rgba(255,255,255,0.8); border-radius: 2px; margin-bottom: 6px; }
-.ph-av { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #E8D5A8, #8a6f3e); }
-.phone-body { position: absolute; left: 14px; right: 14px; bottom: 16px; z-index: 2; display: flex; flex-direction: column; gap: 9px; color: #fff; }
-.ph-title { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
-.ph-sub { font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,0.8); }
-.ph-link { align-self: flex-start; background: #fff; color: #1a5bd8; font-size: 9px; font-weight: 400; letter-spacing: 0.5px; padding: 7px 11px; border-radius: 8px; }
-.ph-code { font-size: 10px; line-height: 1.5; background: rgba(8,6,14,0.55); border: 1px solid rgba(201,169,110,0.55); color: rgba(255,255,255,0.85); padding: 7px 10px; border-radius: 8px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.ph-code b { font-weight: 400; letter-spacing: 1px; font-family: ui-monospace, Menlo, monospace; color: var(--gold2); }
-.ph-disc { font-size: 9px; color: rgba(255,255,255,0.75); }
-@media (prefers-reduced-motion: reduce) { .face { transition: none; } }
-.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.try { text-align: center; }
-.try .lead { margin-bottom: 16px; }
-.try p { margin-bottom: 32px; }
-.btn:disabled { opacity: 0.4; cursor: wait; }
-
-/* hero */
-.hero { text-align: center; padding: 96px 0 72px; border-top: none; }
-.hero .lead { margin-bottom: 36px; }
-.hero-stats { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
-.stat { border: 1px solid var(--border2); padding: 16px 20px; min-width: 150px; flex: 1; max-width: 190px; }
-.stat b { display: block; font-family: var(--serif); font-weight: 300; font-size: 34px; color: var(--gold); line-height: 1.2; }
-.stat span { font-size: 10px; letter-spacing: 2px; color: var(--text4); text-transform: uppercase; }
-
-/* steps */
-.steps { display: flex; flex-direction: column; gap: 10px; }
-.step { display: flex; gap: 18px; background: var(--bg2); border: 1px solid var(--border); padding: 22px 20px; }
-.step-num { font-family: var(--serif); font-size: 26px; color: var(--gold); line-height: 1; min-width: 22px; }
-.step h3 { font-family: var(--sans); font-weight: 400; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); margin-bottom: 6px; }
-.code { font-family: ui-monospace, Menlo, monospace; color: var(--gold2); letter-spacing: 1px; }
-
-/* math */
-.math { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-.math td { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text3); }
-.math td:last-child { text-align: right; color: var(--text); font-family: var(--serif); font-size: 20px; }
-.math tr.total td { color: var(--text); border-bottom: none; }
-.math tr.total td:last-child { color: var(--gold); font-size: 26px; }
-.tier { background: var(--bg2); border: 1px solid var(--border2); padding: 20px; margin-top: 12px; }
-.tier b { color: var(--gold); font-weight: 400; }
-
-/* gifts */
-.gifts { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.gifts li { background: var(--bg2); border: 1px solid var(--border); padding: 20px 20px 20px 48px; position: relative; }
-.gifts li::before { content: '✦'; position: absolute; left: 20px; top: 20px; color: var(--gold); font-size: 11px; }
-.gifts h3 { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
-
-/* who */
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.tag { border: 1px solid var(--border2); padding: 8px 14px; font-size: 12px; color: var(--text2); letter-spacing: 1px; }
-
-/* faq */
-details { border-bottom: 1px solid var(--border); }
-summary { list-style: none; cursor: pointer; padding: 20px 28px 20px 0; position: relative; font-family: var(--serif); font-size: 19px; color: var(--text); }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; position: absolute; right: 0; top: 18px; color: var(--gold); font-family: var(--sans); font-size: 18px; transition: transform 0.2s; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { padding: 0 0 22px; }
-.founder { display: flex; gap: 18px; align-items: center; padding-bottom: 22px; }
-.founder img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(201,169,110,0.45); flex-shrink: 0; }
-.founder p { padding: 0; }
-
-/* form */
-form { display: flex; flex-direction: column; gap: 14px; }
-.row { display: flex; gap: 14px; }
-.row > * { flex: 1; min-width: 0; }
-label { display: block; font-size: 10px; letter-spacing: 3px; color: var(--text4); text-transform: uppercase; margin-bottom: 8px; }
-input, select, textarea {
-  width: 100%; background: var(--bg2); border: 1px solid var(--border2); color: var(--text);
-  font-family: var(--sans); font-weight: 300; font-size: 15px; padding: 13px 14px; border-radius: 0;
-  -webkit-appearance: none; appearance: none; outline: none; transition: border-color 0.2s;
-}
-select { background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
-input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-textarea { min-height: 96px; resize: vertical; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-note { font-size: 11px; color: var(--text4); letter-spacing: 0.5px; }
-.agree { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--text3); line-height: 1.6; cursor: pointer; margin: 4px 0 0; }
-.agree input { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; padding: 0; -webkit-appearance: auto; appearance: auto; accent-color: var(--gold); }
-.agree a { color: var(--gold); }
-.form-error { color: var(--red); font-size: 13px; display: none; }
-.success { display: none; text-align: center; padding: 40px 20px; border: 1px solid var(--border2); background: var(--bg2); }
-.success h3 { font-family: var(--serif); font-weight: 300; font-size: 26px; color: var(--gold); margin-bottom: 12px; }
-
-footer { border-top: 1px solid var(--border); padding: 40px 0 60px; text-align: center; }
-footer p { font-size: 11px; color: var(--text4); letter-spacing: 1px; }
-footer a { color: var(--text4); }
-.sign { font-family: var(--serif); font-size: 22px; color: var(--text2); margin-top: 28px; }
-
-@media (max-width: 560px) {
-  h1 { font-size: 30px; letter-spacing: 4px; }
-  h2 { font-size: 22px; }
-  .lead { font-size: 19px; }
-  .row { flex-direction: column; }
-  .stat { min-width: 0; }
-  .hero-btns { flex-wrap: nowrap; gap: 8px; }
-  .hero-btns .btn { flex: 1; padding: 14px 8px; letter-spacing: 2px; font-size: 10px; }
-  section { padding: 52px 0; }
-}
-</style>
-<link rel="icon" href="/icons/handshake-32.png" sizes="32x32">
-<link rel="icon" href="/icons/handshake.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/handshake-180.png">
+<link rel="canonical" href="https://www.starseedsoultype.com/partners.html">
+<link rel="icon" href="https://www.starseedsoultype.com/icons/handshake-32.png" sizes="32x32">
+<link rel="icon" href="https://www.starseedsoultype.com/icons/handshake.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://www.starseedsoultype.com/icons/handshake-180.png">
+<link rel="stylesheet" href="si.css">
+<link rel="stylesheet" href="partners.css">
 </head>
-<body>
-
-<div class="wrap">
-
-  <header class="hero">
-    <div class="eyebrow">Starseed Soul · Partner Program</div>
-    <h1>Share the<br>Origin Scanner</h1>
-    <p class="lead">Give your audience a simple 3-minute self-discovery experience, a fun and affordable way to explore their cosmic origin, and earn $6 for every confirmed paid Full Origin Reading.</p>
-    <div class="hero-stats">
-      <div class="stat"><b>$6</b><span>per confirmed reading</span></div>
-      <div class="stat"><b>10%</b><span>off for your people</span></div>
-      <div class="stat"><b>11th</b><span>payout every month</span></div>
+<body class="pt">
+<header class="header">
+  <div class="utilbar">
+    <div class="util-links">
+      <a href="partners.html" aria-current="page">Partner program</a>
+      <a href="mailto:timsocion@gmail.com">Contact</a>
     </div>
+    <a class="util-cta" href="quiz.html">Begin your Origin Scan</a>
+  </div>
+  <div class="wrap navrow">
+    <a class="wordmark" href="index.html"><b>StarSeed</b> <span>Intelligence</span></a>
+    <nav class="nav" id="nav">
+      <a href="origins.html">Origins</a>
+      <a href="quiz.html#bond">Connections</a>
+      <a href="quiz.html#bond">Bond Calculator</a>
+      <a href="index.html#readings">Readings</a>
+      <a href="index.html#practitioners">For practitioners</a>
+      <a href="https://twinfrequency.io">TwinF App</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
+<main>
+<header class="p-hero"><div class="wrap"><div class="p-hero-text">
+    <div class="eyebrow">Starseed Soul · Partner Program</div>
+    <h1>Share the <br>Origin Scanner</h1>
+    <p class="lead">Give your audience a simple 3-minute self-discovery experience, a fun and affordable way to explore their cosmic origin, and earn $6 for every confirmed paid Full Origin Reading.</p>
     <div class="hero-btns">
       <a class="btn" href="#apply">Become a partner</a>
       <a class="btn btn-orange" href="quiz.html" target="_blank" rel="noopener">Try the scanner</a>
     </div>
     <p class="bright-note">Free for partners: apply and get a promo code to download your Full Origin Reading at no cost.</p>
-  </header>
-
-  <section>
+  </div><div class="hero-stats">
+      <div class="stat"><b>$6</b><span>per confirmed reading</span></div>
+      <div class="stat"><b>10%</b><span>off for your people</span></div>
+      <div class="stat"><b>11th</b><span>payout every month</span></div>
+    </div>
+    </div></header>
+<section class="p-sec s-how"><div class="wrap"><div class="p-head">
     <div class="eyebrow">How it works</div>
-    <h2>Three simple steps</h2>
+    <h2>Three simple steps</h2></div><div class="p-body">
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
@@ -249,11 +86,10 @@ footer a { color: var(--text4); }
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="try">
+  </div></div></section>
+<section class="p-sec s-try"><div class="wrap"><div class="p-head">
     <div class="eyebrow">See it yourself</div>
-    <h2>Try the Origin Scanner</h2>
+    <h2>Try the Origin Scanner</h2></div><div class="p-body">
     <p class="lead">Take it exactly the way your audience will: 7 questions, 3 minutes, and your origin named at the end.</p>
     <p>Want to read your Full Origin Reading as well? Send your application below and I will give you a free partner code that opens the full reading, so you see the whole journey from the first question to the last page.</p>
     <div class="hero-btns">
@@ -261,13 +97,12 @@ footer a { color: var(--text4); }
       <a class="btn" href="#apply">Get my free code</a>
     </div>
     <p class="bright-note">Free for partners: apply and get a promo code to download your Full Origin Reading at no cost.</p>
-  </section>
-
-  <section class="gallery">
+  </div></div></section>
+<section class="p-sec s-covers"><div class="wrap"><div class="p-head">
     <div class="eyebrow">What your audience receives</div>
     <h2>A reading they keep</h2>
     <p class="lead">Every origin has its own Full Origin Reading: 11 pages of portrait, art and practice. Here are six of the twenty four. Tap a cover to read one line from inside.</p>
-    <div class="carousel" data-carousel>
+    </div><div class="p-body"><div class="carousel" data-carousel>
       <button class="car-btn car-prev" type="button" aria-label="Previous">‹</button>
       <div class="track">
         <figure class="slide"><button class="flip" type="button" aria-label="Turn the Andromedan cover"><span class="face front"><img src="partners-img/andromedan.webp" alt="Andromedan Frequency, Full Origin Reading cover" loading="lazy" width="800" height="1131"></span><span class="face back"><span class="back-eye">From the Andromedan reading</span><span class="back-quote">You are a galaxy learning to live on an ordinary Tuesday.</span><span class="back-hint">Tap to turn back</span></span></button><figcaption>Andromedan</figcaption></figure>
@@ -282,13 +117,12 @@ footer a { color: var(--text4); }
       <button class="car-btn car-next" type="button" aria-label="Next">›</button>
     </div>
     <div class="dots"></div>
-  </section>
-
-  <section class="gallery">
+  </div></div></section>
+<section class="p-sec s-love"><div class="wrap"><div class="p-head">
     <div class="eyebrow">Love &amp; connection</div>
     <h2>How each origin loves</h2>
     <p class="lead">Every reading has a chapter on love. One line from six more origins.</p>
-    <div class="carousel" data-carousel>
+    </div><div class="p-body"><div class="carousel" data-carousel>
       <button class="car-btn car-prev" type="button" aria-label="Previous">‹</button>
       <div class="track">
         <figure class="slide love-slide"><img src="partners-img/love-epsilon.webp" alt="Epsilon Eridan relationships art" loading="lazy" width="900" height="1350"><span class="love-over"><span class="love-quote">The love that holds you is the one that leads with the heart and pulls the warmth out of your careful hands.</span><span class="love-name">Epsilon Eridan</span></span></figure>
@@ -297,18 +131,17 @@ footer a { color: var(--text4); }
         <figure class="slide love-slide"><img src="partners-img/love-blueavian.webp" alt="Blue Avian relationships art" loading="lazy" width="900" height="1350"><span class="love-over"><span class="love-quote">The love that holds you is the one that fills your cup without being asked, and will not let you disappear into the giving.</span><span class="love-name">Blue Avian</span></span></figure>
         <figure class="slide love-slide"><img src="partners-img/love-taucetian.webp" alt="Tau Cetian relationships art" loading="lazy" width="900" height="1350"><span class="love-over"><span class="love-quote">The love that holds you is the one that seats you at the head of the table for once, and insists you want out loud.</span><span class="love-name">Tau Cetian</span></span></figure>
         <figure class="slide love-slide"><img src="partners-img/love-aldebaran.webp" alt="Aldebaran relationships art" loading="lazy" width="900" height="1350"><span class="love-over"><span class="love-quote">The love that holds you is the one that coaxes the warmth into the open, and finds the deep feeling under the steady surface.</span><span class="love-name">Aldebaran</span></span></figure>
-        <figure class="slide love-slide love-end"><span class="love-end-in"><span class="back-eye">The next question</span><span class="love-end-title">Who completes you?</span><span class="love-end-text">The Bond Calculator reads the connection between any two origins: the pull, the friction and the gift each one carries for the other.</span><a class="btn btn-orange" href="bond.html" target="_blank" rel="noopener">Try the Bond Calculator</a></span></figure>
+        <figure class="slide love-slide love-end"><span class="love-end-in"><span class="back-eye">The next question</span><span class="love-end-title">Who completes you?</span><span class="love-end-text">The Bond Calculator reads the connection between any two origins: the pull, the friction and the gift each one carries for the other.</span><a class="btn btn-orange" href="quiz.html#bond" target="_blank" rel="noopener">Try the Bond Calculator</a></span></figure>
       </div>
       <button class="car-btn car-next" type="button" aria-label="Next">›</button>
     </div>
     <div class="dots"></div>
-  </section>
-
-  <section class="story-sec">
+  </div></div></section>
+<section class="p-sec s-story"><div class="wrap"><div class="p-head">
     <div class="eyebrow">See your post</div>
     <h2>Your story, ready in seconds</h2>
     <p class="lead">Type your name and watch your own story appear, with your personal code and the disclosure line already in place.</p>
-    <div class="story-wrap">
+    </div><div class="p-body"><div class="story-wrap">
       <div class="story-controls">
         <label for="story-name">Your name</label>
         <input id="story-name" maxlength="20" placeholder="Anna" autocomplete="off">
@@ -331,11 +164,10 @@ footer a { color: var(--text4); }
         </div>
       </div>
     </div>
-  </section>
-
-  <section>
+  </div></div></section>
+<section class="p-sec s-math"><div class="wrap"><div class="p-head">
     <div class="eyebrow">The numbers</div>
-    <h2>What one code earns</h2>
+    <h2>What one code earns</h2></div><div class="p-body">
     <table class="math">
       <tr><td>Full Origin Reading</td><td>$11.11</td></tr>
       <tr><td>With your code, your person pays</td><td>$10.00</td></tr>
@@ -343,11 +175,10 @@ footer a { color: var(--text4); }
       <tr class="total"><td>100 Full Origin Readings from your audience</td><td>$600</td></tr>
     </table>
     <p class="form-note">You receive a flat $6 for every Full Origin Reading that stays paid. Refunded readings are excluded.</p>
-  </section>
-
-  <section>
+  </div></div></section>
+<section class="p-sec s-gifts"><div class="wrap"><div class="p-head">
     <div class="eyebrow">What you receive</div>
-    <h2>Beyond the $6</h2>
+    <h2>Beyond the $6</h2></div><div class="p-body">
     <ul class="gifts">
       <li>
         <h3>Your own Full Origin Reading</h3>
@@ -370,11 +201,10 @@ footer a { color: var(--text4); }
         <p>On time, every time, via PayPal or Wise, with a short statement of your readings for the month.</p>
       </li>
     </ul>
-  </section>
-
-  <section>
+  </div></div></section>
+<section class="p-sec s-who"><div class="wrap"><div class="p-head">
     <div class="eyebrow">Who it is for</div>
-    <h2>Made for guides</h2>
+    <h2>Made for guides</h2></div><div class="p-body">
     <p>We care more about audience fit and trust than follower count.</p>
     <div class="tags">
       <span class="tag">Tarot &amp; oracle readers</span>
@@ -388,11 +218,10 @@ footer a { color: var(--text4); }
       <span class="tag">Community media pages</span>
       <span class="tag">Conscious-living creators</span>
     </div>
-  </section>
-
-  <section>
+  </div></div></section>
+<section class="p-sec s-faq"><div class="wrap"><div class="p-head">
     <div class="eyebrow">Questions</div>
-    <h2>Good to know</h2>
+    <h2>Good to know</h2></div><div class="p-body">
     <details>
       <summary>Do I need Gumroad or any account?</summary>
       <p>Your unique promo code is all you need. Each partner receives a unique promo code. Your people take the scan on the Starseed Soul website and use your code at Gumroad checkout to get 10% off their Full Origin Reading.</p>
@@ -417,14 +246,13 @@ footer a { color: var(--text4); }
       <summary>Who is behind Starseed Soul?</summary>
       <div class="founder"><img src="partners-img/alexandra.webp" alt="Alexandra, founder of Starseed Soul" width="320" height="320" loading="lazy"><p>I am Alexandra, the founder. Every partner hears from me personally.</p></div>
     </details>
-  </section>
-
-  <section id="apply">
+  </div></div></section>
+<section id="apply" class="p-sec s-apply"><div class="wrap"><div class="p-head">
     <div class="eyebrow">Apply</div>
     <h2>Become a partner</h2>
     <p style="margin-bottom:28px;">Tell me a little about you and your audience. I will write to you personally with your code and your free reading.</p>
 
-    <form id="partner-form" novalidate>
+    </div><div class="p-body"><form id="partner-form" novalidate>
       <div class="row">
         <div><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -454,28 +282,58 @@ footer a { color: var(--text4); }
       </div>
       <div><label for="f-message">Anything you want me to know</label><textarea id="f-message" name="message" placeholder="Optional"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <label class="agree"><input type="checkbox" id="f-agree" name="agree" value="yes"><span>I have read and agree to the <a href="partner-terms.html" target="_blank">Partner Program Terms</a>, including clear disclosure of my code.</span></label>
+      <label class="agree"><input type="checkbox" id="f-agree" name="agree" value="yes"><span>I have read and agree to the <a href="https://www.starseedsoultype.com/partner-terms.html" target="_blank">Partner Program Terms</a>, including clear disclosure of my code.</span></label>
       <div class="form-error" id="form-error"></div>
       <div><button class="btn" type="submit" id="f-submit">Send application</button></div>
-      <p class="form-note">Your details are handled as described in our <a href="privacy.html" style="color:inherit;">Privacy Policy</a>.</p>
+      <p class="form-note">Your details are handled as described in our <a href="https://www.starseedsoultype.com/privacy.html" style="color:inherit;">Privacy Policy</a>.</p>
     </form>
 
     <div class="success" id="form-success">
       <h3>Received ✦</h3>
       <p>Thank you. I will write to you personally with your code and your free reading.</p>
     </div>
-  </section>
-
-</div>
-
-<footer>
+  </div></div></section>
+<div class="p-sign"><p class="sign">Alexandra</p>
+    <p>Founder, Starseed Soul</p></div>
+</main>
+<footer class="footer">
   <div class="wrap">
-    <p class="sign">Alexandra</p>
-    <p style="margin:6px 0 20px;">Founder, Starseed Soul</p>
-    <p><a href="index.html">Home</a> · <a href="quiz.html">Origin Scanner</a> · <a href="partner-terms.html">Partner Terms</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <div class="footer-cols">
+      <div>
+        <a class="wordmark" href="index.html"><b>StarSeed</b> <span>Intelligence</span></a>
+        <p class="footer-tag">24 Origins, 10 connection types, and one map that hands you back to yourself.</p>
+      </div>
+      <div>
+        <h4>System</h4>
+        <a href="https://www.starseedsoultype.com/about-the-system.html">About the system</a>
+        <a href="origins.html">All 24 Origins</a>
+        <a href="quiz.html#bond">Connection types</a>
+        <a href="https://www.starseedsoultype.com/glossary.html">Glossary</a>
+        <a href="blog.html">Journal</a>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <a href="https://www.starseedsoultype.com/mirror.html">Mirror</a>
+        <a href="https://www.starseedsoultype.com/cards.html">Metaphor Cards</a>
+        <a href="https://starseedsoul.gumroad.com/l/free">Twin Flame Guide</a>
+      </div>
+      <div>
+        <h4>Work with us</h4>
+        <a href="partners.html">Partner program</a>
+        <a href="https://www.starseedsoultype.com/workshop.html">Workshop</a>
+        <a href="https://forms.gle/bL1YKUWpbncTsoFa6">Origin Reader training</a>
+      </div>
+      <div>
+        <h4>Stay close</h4>
+        <a href="https://instagram.com/starseedsoul.type">Instagram</a>
+        <a href="https://t.me/starseedsoul">Telegram library</a>
+        <a href="mailto:timsocion@gmail.com">Email Alexandra</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 StarSeed Intelligence · Alexandra<p class="p-foot-links"><a href="https://www.starseedsoultype.com/index.html">Home</a> · <a href="quiz.html">Origin Scanner</a> · <a href="https://www.starseedsoultype.com/partner-terms.html">Partner Terms</a> · <a href="https://www.starseedsoultype.com/privacy.html">Privacy</a> · <a href="https://www.starseedsoultype.com/terms.html">Terms</a></p></div>
   </div>
 </footer>
-
+<script>document.getElementById('menuBtn').onclick=()=>document.getElementById('nav').classList.toggle('open');</script>
 <script>
 (function(){
   var form = document.getElementById('partner-form');
