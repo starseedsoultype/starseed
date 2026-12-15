@@ -89,7 +89,7 @@ const $=id=>document.getElementById(id);
 const RU=(()=>{try{const p=new URLSearchParams(location.search).get('lang');return (p||localStorage.getItem('si-lang'))==='ru';}catch(e){return false;}})();
 const L=(en,ru)=>RU?ru:en;
 if(RU){document.documentElement.lang='ru';document.title='Звёздный сканер · StarSeed Intelligence';document.querySelectorAll('[data-ru]').forEach(e=>e.textContent=e.dataset.ru);}
-document.querySelectorAll('.lang-switch button').forEach(b=>{b.setAttribute('aria-pressed',String((b.dataset.set==='ru')===RU));b.onclick=()=>{try{localStorage.setItem('si-lang',b.dataset.set);}catch(e){}const u=new URL(location.href);u.search='';['tg','oli'].forEach(k=>{const v=new URLSearchParams(location.search).get(k);if(v)u.searchParams.set(k,v);});if(b.dataset.set==='ru')u.searchParams.set('lang','ru');u.hash='';location.href=u;};});
+document.querySelectorAll('.lang-switch button').forEach(b=>{b.setAttribute('aria-pressed',String((b.dataset.set==='ru')===RU));b.onclick=()=>{try{localStorage.setItem('si-lang',b.dataset.set);}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');u.searchParams.delete('origin');if(b.dataset.set==='ru')u.searchParams.set('lang','ru');location.href=u;};});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // Order of the options is fixed: the server reads them by place. Never reorder.
