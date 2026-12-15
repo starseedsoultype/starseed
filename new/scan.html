@@ -36,7 +36,7 @@
       <p class="res-eyebrow" data-ru="Звёздный сканер">The Origin Scan</p><h1 class="h1" data-ru="Происхождение вашей души">24 soul origins. One of them is yours.</h1>
       <p class="lead" data-ru="Интуитивный сканер для звёздных душ: как вы проявляетесь в 3D мире. 10 минут погружения в себя, и вы получите чтение своего типа.">You have always operated from a specific frequency. Most people spend years trying to name it.</p>
       <button class="btn btn-lime big" id="start" data-ru="Начать">Begin</button>
-      <p class="note" data-ru="10 минут · отвечайте первым откликом">7 questions · 3 minutes · your soul type revealed</p>
+      <p class="note" data-ru="4 экрана · 1 минута · выбирайте первым откликом">4 screens · 1 minute · pick what feels like you first</p>
     </div>
     <div class="faces" id="faces" aria-hidden="true"></div>
   </div></section>
@@ -157,7 +157,7 @@ function render(fresh){
   const first=!redo.length&&hist.length<4;
   $('count').textContent=first?(hist.length+1)+' / 4':'';
   document.querySelector('#bar i').style.width=Math.round(Object.keys(chosen).length/4*100)+'%';
-  $('quiz').innerHTML=`<div class="q-in"${fresh?'':' style="animation:none"'}><h1 class="q-title" tabindex="-1">${L('Which of these is more you?','Что из этого больше про вас?')}</h1>
+  $('quiz').innerHTML=`<div class="q-in"${fresh?'':' style="animation:none"'}><h1 class="q-title" tabindex="-1">${screen.kind==='clash'?L('Which of these is more you?','Что из этого больше про вас?'):L('Which of these is you?','Что из этого про вас?')}</h1>
     <div class="pics n${items.length}">${layout[key].map(i=>tile(items[i])).join('')}</div>
     <div class="q-nav"><button class="back" ${hist.length?'':'disabled'}>‹ ${L('Back','Назад')}</button></div></div>`;
   if(fresh){window.scrollTo(0,0);document.querySelector('.q-title').focus({preventScroll:true});}
