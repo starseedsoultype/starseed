@@ -117,3 +117,18 @@ main{flex:1;display:flex;flex-direction:column}
 .bond-f select:hover,.bond-f select:focus{border-color:var(--blue);outline:none}
 #bondpage{flex-direction:column;background:#fff}
 #bondpage .bond{flex:1;padding-top:clamp(48px,10vh,96px)}
+
+/* Picture scan (15.12.2026): 2x2 scenes with a caption, one tap per theme */
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vh,18px);max-width:860px;margin:clamp(14px,3vh,28px) auto 0}
+.pic{display:flex;align-items:center;gap:16px;padding:12px;text-align:left;font:500 clamp(15px,2.4vh,19px)/1.3 var(--font);color:var(--text);background:#fff;border:3px solid transparent;border-radius:16px;box-shadow:0 10px 28px -18px rgba(14,42,77,.45);cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.pic-img{flex:none;width:clamp(96px,24vh,170px);aspect-ratio:1;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#17385f,#0E2A4D)}
+.pic-img img{display:block;width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.pic:hover{border-color:var(--sky);transform:translateY(-2px)}}
+.pic:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.pic.yes{background:#F3FFE0;border-color:var(--lime)}
+.pics.n2,.pics.n3{max-width:860px}
+@media (max-width:760px){
+  .pics{gap:10px}
+  .pic{flex-direction:column;align-items:stretch;gap:8px;padding:8px;font-size:14px;line-height:1.3}
+  .pic-img{width:100%}
+}
