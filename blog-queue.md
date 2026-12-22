@@ -26,6 +26,7 @@ To change the order, move lines. To skip an article, delete its line.
 - [x] arcturian-starseed | Arcturian Starseed: Traits, Myths and the Real Pattern | What are the traits of an Arcturian starseed? / What do the stories say about Arcturian starseeds? / How do I know if I am an Arcturian starseed? / What is hard for Arcturian starseeds? | TYPE: Arcturian
 - [x] twin-flame-telepathy | Twin Flame Telepathy: Why You Feel Them in Silence | Why do I feel connected even when we are not speaking? / Is telepathy between twin flames real?
 - [x] signs-you-are-a-starseed | Signs You Are a Starseed, and Which Ones Actually Tell You Something | What are the signs that you are a starseed? / Am I a starseed? / Which starseed signs are real?
+- [x] why-do-i-feel-different-from-everyone | Why Do I Feel So Different From Everyone Around Me? | Why do I feel so different from everyone? / Why do I feel like I do not belong anywhere? / Is something wrong with me or am I just wired differently?
 
 ## Queue
 Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
@@ -35,7 +36,6 @@ Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
 - Twin flame articles: keep the connection-frequency section and the Bond box.
 - Never expose the typology mechanics.
 
-- [ ] why-do-i-feel-different-from-everyone | Why Do I Feel So Different From Everyone Around Me? | Why do I feel so different from everyone? / Why do I feel like I do not belong anywhere? / Is something wrong with me or am I just wired differently?
 - [ ] sirian-starseed | Sirian (Siriusian) Starseed: Traits, Myths and the Real Pattern | What are the traits of a Sirian starseed? / What do the stories say about Sirian starseeds? / How do I know if I am a Sirian starseed? / What is hard for Sirian starseeds? | TYPE: Siriusian
 - [ ] why-does-my-twin-flame-trigger-my-wounds | Why Does My Twin Flame Trigger My Deepest Wounds? | Is this connection helping me grow or hurting me? / Why does this relationship bring up so much pain? / Why does my twin flame trigger my deepest wounds?
 - [ ] andromedan-starseed | Andromedan Starseed: Traits, Myths and the Real Pattern | What are the traits of an Andromedan starseed? / What do the stories say about Andromedan starseeds? / How do I know if I am an Andromedan starseed? / What is hard for Andromedan starseeds? | TYPE: Andromedan
