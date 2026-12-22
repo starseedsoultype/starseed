@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E2A4D">
+<title>We Are Stardust · The circle</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0E2A4D;--deeper:#081B33;--sky:#5DB4E8;--ice:#9DD3F5;--ice-soft:#CFE6F7;--lime:#AFFC41;--lime-ink:#24400A;--mint:#7FDCC4;
+  --font:"Advent Pro",-apple-system,system-ui,Roboto,Arial,sans-serif;--sys:-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --line:rgba(157,211,245,.3);--ease:cubic-bezier(.215,.61,.355,1);--strip:66px;--bar:56px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--font);color:#fff;background:radial-gradient(120% 80% at 50% 0%,#163C68 0%,var(--deep) 45%,var(--deeper) 100%);font-size:18px;font-weight:300;line-height:1.4;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:14px 34px;border-radius:999px;background:var(--lime);color:var(--lime-ink)}
+.btn[disabled]{opacity:.4}
+.field{width:min(300px,100%);padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:rgba(8,27,51,.5);color:#fff;font:400 17px var(--sys);text-align:center}
+.field::placeholder{color:rgba(207,230,247,.55)}
+
+/* the door */
+#door{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);text-align:center;overflow-y:auto}
+#door h1{font-size:clamp(38px,10vw,60px);font-weight:200;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+#door h1 b{display:block;font-weight:500;color:var(--lime);margin-top:6px}
+#door p{font:300 17px/1.45 var(--sys);color:var(--ice-soft);max-width:360px}
+#preview{width:132px;aspect-ratio:1;border-radius:50%;object-fit:cover;transform:scaleX(-1);border:2px solid var(--lime);background:var(--deeper)}
+#doorMsg{min-height:1.5em}
+
+/* the room */
+#room{position:fixed;left:0;right:0;top:0;height:var(--vh,100dvh);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#stage{flex:1;min-height:0;position:relative;margin-top:var(--strip)}
+#game{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--deep)}
+#faces{position:absolute;z-index:3;left:0;right:0;top:env(safe-area-inset-top);height:var(--strip);display:flex;gap:4px;justify-content:center;padding:4px 6px;background:var(--deeper);cursor:pointer}
+.tile{position:relative;flex:1 1 0;min-width:0;max-width:92px;border-radius:9px;overflow:hidden;background:#143961;box-shadow:inset 0 0 0 1px var(--line)}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.me video{transform:scaleX(-1)}
+.tile.nocam video{opacity:0}
+.tile .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;color:var(--ice)}
+.tile .nm{position:absolute;left:0;right:0;bottom:0;font:500 10px/1 var(--sys);padding:8px 3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(transparent,rgba(8,27,51,.85))}
+.tile .mu{position:absolute;right:3px;top:3px;width:16px;height:16px;padding:2px;border-radius:50%;background:rgba(8,27,51,.8);color:#ffb3a8;display:none}
+.tile.muted .mu{display:block}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--lime);opacity:0;transition:opacity .4s var(--ease);pointer-events:none}
+.tile.talk::after{opacity:1}
+.faces #faces{height:auto;bottom:calc(var(--bar) + env(safe-area-inset-bottom));display:grid;gap:8px;padding:8px;grid-template-columns:repeat(var(--cols,2),1fr);grid-auto-rows:1fr;cursor:default}
+.faces .tile{max-width:none;border-radius:14px}
+.faces .tile .nm{font-size:14px;padding:16px 6px 8px}
+.faces .tile .ini{font-size:54px}
+.faces .tile .mu{width:24px;height:24px;right:8px;top:8px;padding:4px}
+.faces .tile.last-odd{grid-column:1/-1}
+
+#bar{height:calc(var(--bar) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:clamp(4px,2.4vw,14px);background:var(--deeper);z-index:4}
+.ic{position:relative;width:46px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--ice-soft)}
+.ic svg,.mu svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic svg{width:25px;height:25px}
+.ic .sl{display:none}.ic.off{color:#ffb3a8;background:rgba(255,130,110,.14)}.ic.off .sl{display:block}
+.ic.on{background:rgba(175,252,65,.16);color:var(--lime)}
+.ic i{position:absolute;right:2px;top:1px;min-width:17px;height:17px;border-radius:9px;padding:0 4px;background:var(--lime);color:var(--lime-ink);font:700 11px/17px var(--sys)}
+#viewBtn{width:auto;padding:0 14px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);min-width:84px}
+
+/* chat and people */
+.sheet{position:absolute;z-index:6;left:0;right:0;bottom:0;height:min(76%,560px);max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:#0B2342;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .7s var(--ease),visibility 0s .7s}
+.sheet.on{transform:none;visibility:visible;transition:transform .7s var(--ease)}
+.sheet header{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px 18px}
+.sheet h2{font-size:18px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+.x{width:44px;height:40px;font-size:20px;color:var(--ice)}
+#log{flex:1;overflow-y:auto;padding:4px 16px 10px;display:flex;flex-direction:column;gap:10px;font:400 16px/1.4 var(--sys)}
+#log .hint{color:var(--ice);font-weight:300;font-size:15px;text-align:center;margin:auto;max-width:280px}
+.m{max-width:82%;align-self:flex-start;user-select:text;-webkit-user-select:text}
+.m small{display:block;font-size:12px;color:var(--ice);margin:0 0 2px 4px}
+.m div{background:#17406D;border-radius:4px 14px 14px 14px;padding:9px 13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.m.mine{align-self:flex-end}.m.mine small{display:none}.m.mine div{background:#2A5E1E;border-radius:14px 4px 14px 14px}
+.m img{display:block;width:128px;border-radius:9px;cursor:zoom-in}
+#mine{display:flex;gap:8px;align-items:center;padding:8px 16px;border-top:1px solid var(--line)}
+#mine span{font:300 14px/1.25 var(--sys);color:var(--ice);max-width:100px}
+#mine button{width:36px;border-radius:5px;overflow:hidden}#mine img{display:block;width:100%}
+#say{display:flex;gap:8px;padding:8px 12px calc(env(safe-area-inset-bottom) + 10px)}
+#say input{flex:1;min-width:0;text-align:left;width:auto;padding:12px 14px}
+#say button{width:50px;border-radius:12px;background:var(--lime);color:var(--lime-ink);font-size:22px;font-weight:600}
+#people{flex:1;overflow-y:auto;padding:4px 16px calc(env(safe-area-inset-bottom) + 16px);font:400 16px/1.35 var(--sys)}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(157,211,245,.14)}
+.row div{flex:1;min-width:0}.row b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--ice);font-size:13px}
+.row.gone{opacity:.55}
+.row button,.mini{padding:9px 12px;border-radius:10px;border:1px solid var(--line);font:500 14px/1 var(--sys);color:var(--ice-soft)}
+.row button.go{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.sw{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.sw button{flex:1;padding:11px 8px;font:500 15px/1 var(--sys);color:var(--ice-soft)}.sw button.on{background:var(--ice);color:var(--deep)}
+#zoom{position:fixed;inset:0;z-index:9;background:rgba(8,27,51,.95);display:flex;align-items:center;justify-content:center;padding:20px}
+#zoom img{max-width:100%;max-height:100%;border-radius:14px}
+#toast{position:fixed;z-index:10;left:50%;top:calc(env(safe-area-inset-top) + var(--strip) + 12px);transform:translate(-50%,-14px);background:var(--ice);color:var(--deep);font:500 15px/1.3 var(--sys);padding:11px 17px;border-radius:11px;opacity:0;pointer-events:none;transition:.4s var(--ease);max-width:calc(100% - 28px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:760px){:root{--strip:112px}.tile{max-width:150px}.tile .nm{font-size:13px}}
+@media (max-height:520px){:root{--strip:50px;--bar:46px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="door">
+  <h1 id="dTitle"></h1>
+  <p id="dSub"></p>
+  <video id="preview" autoplay playsinline muted hidden></video>
+  <input class="field" id="name" maxlength="24" autocomplete="given-name">
+  <input class="field" id="hostKey" type="password" autocomplete="off" hidden>
+  <button class="btn" id="enter"></button>
+  <p id="doorMsg" role="status"></p>
+</main>
+
+<div id="room" hidden>
+  <div id="faces"></div>
+  <div id="stage"></div>
+  <nav id="bar">
+    <button class="ic" id="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+    <button class="ic" id="cam"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+    <button class="ic" id="viewBtn"></button>
+    <button class="ic" id="chatBtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><i hidden></i></button>
+    <button class="ic" id="pplBtn" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-4 2.700-6 6-6s6 2 6 6M16 5a3.400 3.400 0 0 1 0 6.500M18 14.500c2 .7 3 2.500 3 5.500"/></svg><i hidden></i></button>
+    <button class="ic" id="leave"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg></button>
+  </nav>
+  <section class="sheet" id="chat"><header><h2></h2><button class="x">✕</button></header><div id="log"></div><div id="mine" hidden></div>
+    <form id="say"><input class="field" maxlength="800" autocomplete="off"><button>↑</button></form></section>
+  <section class="sheet" id="ppl"><header><h2></h2><button class="x">✕</button></header><div id="people"></div></section>
+</div>
+<div id="zoom" hidden><img alt=""></div>
+<div id="toast" role="status"></div>
+<div id="sound"></div>
+<script src="net.js"></script>
+<script src="room.js"></script>
+</body>
+</html>
