@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E2A4D">
+<title>We Are Stardust: a transformational game for star souls</title>
+<meta name="description" content="A deep transformational game for star souls. Understand yourself and your mission. Meet others like you. Receive your gifts.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0E2A4D;--deeper:#081B33;--sky:#5DB4E8;--ice:#9DD3F5;--ice-soft:#CFE6F7;
+  --lime:#AFFC41;--lime-ink:#24400A;--ratio:.6364;--ease:cubic-bezier(.215,.61,.355,1);
+  --font:"Advent Pro",-apple-system,BlinkMacSystemFont,system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:20px;font-weight:400;line-height:1.5;letter-spacing:.015em;color:var(--ice-soft);background:var(--deeper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{color:#fff;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px);font-weight:200;line-height:1.1;letter-spacing:.03em}
+.wrap{width:min(1080px,100% - 48px);margin:0 auto}
+section{padding:clamp(72px,11vw,128px) 0;position:relative}
+.btn{display:inline-block;font:600 18px/1 var(--font);letter-spacing:.1em;padding:18px 38px;border:0;border-radius:999px;background:var(--lime);color:var(--lime-ink);text-decoration:none;cursor:pointer;box-shadow:0 10px 34px -10px rgba(175,252,65,.55);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.btn:hover{box-shadow:0 14px 44px -6px rgba(175,252,65,.75)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+
+/* first screen: the circle of 24 star souls */
+.hero{min-height:100svh;padding:0;display:flex;align-items:center;overflow:hidden;background:radial-gradient(90% 90% at 78% 50%,#1B4A7C 0%,var(--deep) 48%,var(--deeper) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-text{max-width:540px;padding:40px 0}
+h1{font-size:clamp(50px,min(7.4vw,14.5vh),96px);font-weight:200;line-height:.95;letter-spacing:.03em;text-transform:uppercase}
+h1 b{display:block;font-weight:500;color:var(--lime)}
+.hero .lead{font-size:clamp(22px,2.1vw,27px);font-weight:400;line-height:1.3;color:#fff;margin-top:22px;text-wrap:balance}
+.hero p+p{margin:12px 0 30px;max-width:430px}
+.wheel{--r:clamp(330px,min(33vw,66vh),520px);--w:calc(var(--r)*.245);position:absolute;z-index:1;left:calc(max(24px,50% - 540px) + 485px + var(--r)*1.2);top:50%;width:0;height:0}
+.ring{position:absolute;animation:turn 240s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.ring img{position:absolute;max-width:none;width:var(--w);height:calc(var(--w)/var(--ratio));left:calc(var(--w)/-2);top:calc(var(--w)/var(--ratio)/-2);border-radius:8px;box-shadow:0 10px 26px -10px rgba(0,0,0,.65);transform:rotate(calc(var(--i)*15deg)) translateY(calc(var(--r)*-1));backface-visibility:hidden}
+.ring.in{animation-duration:200s;animation-direction:reverse}
+.ring.in img{--rr:calc(var(--r)*.56);width:calc(var(--w)*.86);height:calc(var(--w)*.86/var(--ratio));left:calc(var(--w)*-.43);top:calc(var(--w)*-.43/var(--ratio));transform:rotate(calc(var(--i)*30deg)) translateY(calc(var(--rr)*-1))}
+.ring.out img{transform:rotate(calc(var(--i)*30deg)) translateY(calc(var(--r)*-1))}
+.glow{position:absolute;width:calc(var(--r)*.62);height:calc(var(--r)*.62);left:calc(var(--r)*-.31);top:calc(var(--r)*-.31);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(207,230,247,.75) 7%,rgba(93,180,232,.32) 30%,rgba(93,180,232,0) 68%);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.14);opacity:.8}}
+
+/* for star souls only */
+.only{background:var(--deeper);text-align:center}
+.only p{font-size:clamp(24px,3vw,36px);font-weight:300;line-height:1.36;color:#fff;max-width:820px;margin:28px auto 0;text-wrap:pretty}
+
+/* what you will find */
+.find{background:var(--deep)}
+.find dl{display:grid;grid-template-columns:1fr 1fr;gap:52px 72px;margin-top:56px}
+.find dt{font-size:clamp(27px,2.8vw,34px);font-weight:500;line-height:1.15;color:var(--lime)}
+.find dd{margin-top:10px;max-width:44ch}
+
+/* the journey */
+.path{background:linear-gradient(var(--deep),var(--deeper))}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px}
+.steps h3{font-size:27px;font-weight:500;margin:24px 0 8px}
+.steps p{font-size:19px;line-height:1.45}
+.flip{position:relative;aspect-ratio:var(--ratio);perspective:1400px}
+.flip .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.65,0,.35,1);transform:rotateY(180deg)}
+.js .flip:not(.open) .in{transform:none}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 50px -18px rgba(0,0,0,.8)}
+.flip img+img{transform:rotateY(180deg)}
+.story{position:relative;aspect-ratio:var(--ratio);display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}
+.story .flip img{border-radius:8px}
+
+/* circle and guide */
+.guide{background:var(--deeper)}
+.guide .wrap{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:72px;align-items:center}
+.guide img{border-radius:16px;width:100%;height:auto}
+.guide h2+p{margin-top:18px;font-size:23px;line-height:1.42;max-width:32ch}
+.guide div>h2:nth-of-type(2){margin-top:52px}
+
+/* form */
+.join{background:radial-gradient(80% 90% at 50% 100%,#1B4A7C 0%,var(--deep) 55%,var(--deeper) 100%)}
+.join .wrap{width:min(560px,100% - 48px)}
+.join h2,.join .intro{text-align:center}
+.join .intro{margin:18px auto 40px;max-width:40ch}
+label{display:block;font-size:18px;font-weight:500;color:#fff;margin-bottom:22px}
+label small{font-size:16px;font-weight:400;color:var(--ice)}
+input,textarea{display:block;width:100%;margin-top:8px;padding:15px 16px;font:400 19px/1.35 var(--font);color:#fff;background:rgba(8,27,51,.6);border:1px solid rgba(157,211,245,.45);border-radius:10px}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+.trap{position:absolute;left:-9999px}
+.send{text-align:center;margin-top:10px}
+.err{min-height:1.5em;margin-top:14px;text-align:center;color:#FFD0C2}
+.done{display:none;text-align:center;font-size:27px;font-weight:300;line-height:1.35;color:#fff;padding:36px 0}
+footer{background:var(--deeper);padding:30px 24px;text-align:center;font-size:17px}
+footer a{color:var(--ice);margin:0 12px;display:inline-block;padding:6px 0}
+
+.js .rise{opacity:0;transform:translateY(22px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.js .rise.open{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .hero{display:block;min-height:100svh;background:radial-gradient(120% 60% at 50% 92%,#1B4A7C 0%,var(--deep) 55%,var(--deeper) 100%)}
+  .hero-text{padding:max(44px,6svh) 0 0;text-align:center;margin:0 auto}
+  .hero p+p{margin:10px auto 24px}
+  h1{font-size:clamp(46px,14.5vw,76px)}
+  .wheel{--r:clamp(250px,72vw,420px);left:50%;top:calc(100svh + 40px)}
+  .find dl{grid-template-columns:1fr;gap:34px;margin-top:38px}
+  .steps{grid-template-columns:1fr;gap:34px;margin-top:38px}
+  .steps li{display:grid;grid-template-columns:128px 1fr;gap:22px;align-items:center}
+  .steps h3{margin-top:0}
+  .story{gap:5px}
+  .guide .wrap{grid-template-columns:1fr;gap:40px}
+  .guide img{max-width:320px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ring,.glow{animation:none}.js .rise,.flip .in{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="wrap"><div class="hero-text">
+    <h1>We Are<b>Stardust</b></h1>
+    <p class="lead">A deep transformational game for star souls</p>
+    <p>Understand yourself and your mission. Meet others like you. Receive your gifts.</p>
+    <a class="btn" href="#join">Join a circle</a>
+  </div></div>
+  <div class="wheel" aria-hidden="true"><div class="glow"></div><div class="ring in"></div><div class="ring out"></div></div>
+</section>
+
+<section class="only"><div class="wrap rise">
+  <h2>For star souls only</h2>
+  <p>You have always felt that you came from somewhere else. In this circle everyone knows that feeling. Here you meet your own kind, and you see your own nature more clearly through them.</p>
+</div></section>
+
+<section class="find"><div class="wrap">
+  <h2 class="rise">What you will find</h2>
+  <dl>
+    <div class="rise"><dt>Yourself</dt><dd>You meet your star hero and recognise your own nature in it.</dd></div>
+    <div class="rise"><dt>Your mission</dt><dd>You look at what life is asking of you right now, and at what you came here to bring.</dd></div>
+    <div class="rise"><dt>Your people</dt><dd>A small circle of star souls who listen to your story and share theirs.</dd></div>
+    <div class="rise"><dt>Your gifts</dt><dd>You discover a strength within you and receive another from a star soul beside you.</dd></div>
+  </dl>
+</div></section>
+
+<section class="path"><div class="wrap">
+  <h2 class="rise">The journey</h2>
+  <ol class="steps">
+    <li><div class="flip"><div class="in"><img src="../stardust/img/back/hero.webp" alt=""><img src="../stardust/img/hero/siriusian.webp" alt="Siriusian hero card"></div></div>
+      <div><h3>1. Hero</h3><p>You meet one of the 24 star souls. Choose yours, or let the stars choose for you.</p></div></li>
+    <li><div class="flip"><div class="in"><img src="../stardust/img/back/sit.webp" alt=""><img src="../stardust/img/sit/s20.webp" alt="Situation card: a traveller meets a whale in a doorway"></div></div>
+      <div><h3>2. Situation</h3><p>You enter the game called life and find the place where you are now.</p></div></li>
+    <li><div class="flip"><div class="in"><img src="../stardust/img/back/res.webp" alt=""><img src="../stardust/img/res/r22.webp" alt="Gift card: a bird of light"></div></div>
+      <div><h3>3. Gifts</h3><p>You discover two strengths. One stays with you, the other you give away. Then a gift comes to you.</p></div></li>
+    <li><div class="story">
+        <div class="flip"><div class="in"><img src="../stardust/img/back/hero.webp" alt=""><img src="../stardust/img/hero/siriusian.webp" alt=""></div></div>
+        <div class="flip"><div class="in"><img src="../stardust/img/back/sit.webp" alt=""><img src="../stardust/img/sit/s20.webp" alt=""></div></div>
+        <div class="flip"><div class="in"><img src="../stardust/img/back/res.webp" alt=""><img src="../stardust/img/res/r22.webp" alt=""></div></div>
+        <div class="flip"><div class="in"><img src="../stardust/img/back/res.webp" alt=""><img src="../stardust/img/res/r03.webp" alt=""></div></div>
+      </div>
+      <div><h3>4. Story</h3><p>Everything comes together, and you tell the story of your hero. This is where you hear yourself.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="guide"><div class="wrap">
+  <img class="rise" src="../alexandra-step3-portrait.jpg" alt="Alexandra, creator of StarSeed Soul" loading="lazy">
+  <div class="rise">
+    <h2>Your guide</h2>
+    <p>I'm Alexandra, the creator of StarSeed Soul. I lead every circle myself.</p>
+    <h2>The circle</h2>
+    <p>We share what we see and feel. We listen with respect. Every story stays between us.</p>
+  </div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+  <h2>Join a circle</h2>
+  <p class="intro">We meet by video call, in English. Leave your name and email, and I will write to you with the date.</p>
+  <form id="form" novalidate>
+    <label>Name<input name="name" autocomplete="given-name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+    <label>Your city or time zone<input name="place" maxlength="120"></label>
+    <label>What would you like to understand about yourself? <small>Optional</small><textarea name="question" maxlength="1500"></textarea></label>
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="send"><button class="btn" type="submit">Join the circle</button></div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="done" id="done" role="status" tabindex="-1">Thank you. I will write to you with the date.</p>
+</div></section>
+</main>
+<footer><a href="/">StarSeed Soul</a><a href="/privacy.html">Privacy</a></footer>
+
+<script>
+/* the circle of 24 */
+var S=['siriusian','pleiadian','arcturian','lyran','atlantean','vegan','andromedan','egyptian','blue-avian','cassiopeian','lemurian','orion','zeta-reticulan','aldebaran','hyperborean','procyonian','centaurian','anunnaki','polarisian','nibiruan','tau-cetian','herculean','titanian','epsilon-eridan'];
+document.querySelectorAll('.ring').forEach(function(r){
+  var off=r.classList.contains('in')?12:0;
+  for(var i=0;i<12;i++){var m=new Image();m.alt='';m.src='../stardust/img/hero/'+S[i+off]+'.webp';m.style.setProperty('--i',i);r.appendChild(m);}
+});
+/* cards turn over when they come into view */
+var els=document.querySelectorAll('.rise,.flip');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(e.isIntersecting){var t=e.target;io.unobserve(t);setTimeout(function(){t.classList.add('open')},180*n++);}})},{threshold:.3});
+  els.forEach(function(e){io.observe(e)});
+}else els.forEach(function(e){e.classList.add('open')});
+
+/* sign-up: saved in the database and emailed to Alexandra */
+var ENDPOINT='https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/circle-join';
+var f=document.getElementById('form'),err=document.getElementById('err');
+f.addEventListener('submit',async function(ev){
+  ev.preventDefault();err.textContent='';
+  var d=Object.fromEntries(new FormData(f));
+  if(!d.name.trim()){err.textContent='Please enter your name.';f.elements.name.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())){err.textContent='Please check your email address.';f.elements.email.focus();return}
+  var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';
+  try{
+    var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
+    f.style.display='none';document.querySelector('.intro').style.display='none';var k=document.getElementById('done');k.style.display='block';k.focus();
+  }catch(x){b.disabled=false;b.textContent='Join the circle';err.textContent='Your message was not sent. Please try again in a minute.'}
+});
+</script>
+</body>
+</html>
