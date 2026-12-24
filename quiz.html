@@ -34,7 +34,7 @@
 <meta name="twitter:image:alt" content="StarSeedSoul with the real Origin Scan interface">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="si.css">
-<link rel="stylesheet" href="scan.css">
+<link rel="stylesheet" href="scan.css?v=2">
 </head>
 <body>
 <header>
@@ -113,7 +113,7 @@ const calm=o=>server({quiz:'full',origin_name:o.name}).then(r=>({...o,...r.resul
 
 const NUM={'Siriusian':20,'Pleiadian':17,'Lemurian':13,'Cassiopeian':7,'Procyonian':19,'Lyran':14,'Arcturian':4,'Orion':16,'Vegan':23,'Zeta Reticulan':24,'Epsilon Eridan':10,'Atlantean':5,'Andromedan':2,'Polarisian':18,'Nibiruan':15,'Egyptian':9,'Titanian':22,'Blue Avian':6,'Tau Cetian':21,'Aldebaran':1,'Centaurian':8,'Herculean':11,'Anunnaki':3,'Hyperborean':12};
 const slug=n=>String(n||'').toLowerCase().trim().replace(/[\s_]+/g,'-');
-const pdfLink=n=>'https://starseedsoul.gumroad.com/l/soul-'+NUM[n];
+const pdfLink=n=>'https://starseedsoul.gumroad.com/l/'+slug(n);
 
 // ── statistics and links with the bots: same as the live quiz.html ──
 const SB='https://pewgupxikbswhaqxjrwk.supabase.co';
@@ -253,12 +253,51 @@ async function reveal(){
   result();track('quiz_complete',origin.name.toLowerCase().replace(/\s+/g,'_'));
 }
 
+// The offer under the result: a line and a list from each Origin's own portrait, plus its cover and two pages.
+const PRICE='$11.11';
+const OFFERS={"Siriusian":{"q":"The more anxious you are, the more you promise, until the promises close over your head.","l":["What helps you when you’re under pressure","How you love, and what to do when it gets heavy","Why it’s so hard to put a price on your work","Whose clear head you need beside you"],"pg":[7,10]},
+"Pleiadian":{"q":"You try hard enough for two, and all the while you’re wondering what you did wrong.","l":["What to ask when something goes wrong between you and someone you love","What you secretly long for in love","How to be heard when the fastest talker is winning","Whose fire carries you along, and how you love to be asked"],"pg":[4,7]},
+"Lemurian":{"q":"The more advisers you have, the louder the racket, until you can’t hear yourself in it.","l":["How to hear your own voice again when things get hard","What a cold question does to you in love","What to do when you’re asked to explain a decision","The kind of care that tells you you’re loved"],"pg":[4,10]},
+"Cassiopeian":{"q":"Your own worry about tomorrow you keep to yourself, until it bursts out as a complaint over something tiny.","l":["What to do when your mind starts counting","How to say “I’m feeling uneasy” so that it’s heard","Why you nearly apologize when the talk turns to your fee","Whose voice gets you moving"],"pg":[4,7]},
+"Procyonian":{"q":"First you give way: fine, it’s no trouble. Then you give way again.","l":["Where your storms come from, and how to stop one early","What the person you love may not know about your wishes","The kind of work where you’ll surprise everyone","How to choose a guide you can trust"],"pg":[7,10]},
+"Lyran":{"q":"You say “I don’t mind” when you mind very much, and then you’re sad that it went another way.","l":["What to ask yourself when you catch yourself explaining","How to say what you want in love","Why it’s hard to pick up the baton at work","The kind of care that makes you lighter"],"pg":[7,10]},
+"Arcturian":{"q":"Once the walls are up, once the roof is on, then we’ll rest.","l":["What to do when you can’t stop counting","What the person you love is waiting to hear","Why it takes you so long to believe in your price","The people whose warmth you need most"],"pg":[4,10]},
+"Orion":{"q":"You’re forever checking for a chill in the air, and you read meaning into every little thing.","l":["How to tell the evidence from the guesses when you feel unloved","What to add to everything you do for the people you love","Why people are harder for you than any project","Who gets you moving when you’ve run out of wishes"],"pg":[7,10]},
+"Vegan":{"q":"So you sparkle, even on your last ounce of strength.","l":["What to say when you’re anxious and the sparks start to fly","What silence means in love, and what it doesn’t","The partner your ideas need at work","The people who give you a place to land"],"pg":[7,10]},
+"Zeta Reticulan":{"q":"You read them like an open book, and they’ve only been shown the preface to yours.","l":["Three questions that bring you up for air when life gets hard","What the person beside you would love to know","Why it takes nerve to say “This is my work”","How to let someone look after you"],"pg":[7,10]},
+"Epsilon Eridan":{"q":"The work is in full swing, and the real decision still hasn’t been made.","l":["What to ask yourself when you keep checking and recalculating","What the people you love hope to hear from you","Why it’s so hard to let your work go","The people who are simply glad you exist"],"pg":[7,10]},
+"Atlantean":{"q":"The longer you look, the more you find.","l":["Where to start when everything feels unsteady","What’s behind your quarrels over down-to-earth things","Why calling it finished is the hardest part","Whose fire is worth following"],"pg":[7,10]},
+"Andromedan":{"q":"You’re the prosecution and the defense, and the key evidence never turns up.","l":["What to do when there’s a trial going on in your head","What to answer when someone you love asks why","The partner who helps your ideas last","Who can look after you, and how to let them"],"pg":[7,10]},
+"Polarisian":{"q":"You take on everything at once, check your reserves again, and answer every question with “I’m fine.”","l":["What an experienced captain does when the storm hits","What to say when they ask, “What do you feel for me?”","Why you grow uneasy when it’s time to name your price","The kind of warmth you don’t have to decode"],"pg":[4,7]},
+"Nibiruan":{"q":"In truth you’re running from one conversation.","l":["What to ask yourself when you’re hurting","Why the person you love may think you’re fine without them","What drains you at work, and what brings you to life","How to recognize a good navigator"],"pg":[7,10]},
+"Egyptian":{"q":"When you’re short on tenderness, you start debating who matters more to whom.","l":["What to do when pressure makes you walk faster","A simpler way to ask for love","The kind of goal you need at work","The people who bring you water and shade"],"pg":[7,10]},
+"Titanian":{"q":"The thing is done, it works, and you’re still lining up arguments, as if the result couldn’t speak for itself.","l":["The question to ask yourself in the middle of an argument","What the person you love would also like to hear","Why it’s so uncomfortable to justify your work","The people who make you soften"],"pg":[7,10]},
+"Blue Avian":{"q":"You don’t give yourself a thought until you’re ready to drop.","l":["How to land first when trouble comes","What’s behind the fights over practical things","Why the end of a project is harder than takeoff","Whose clear answers settle your thoughts"],"pg":[7,10]},
+"Tau Cetian":{"q":"Then one day the barn is empty and you’re close to tears: why does nobody ask about you?","l":["How to tell what’s actually yours to worry about","What the person you love may have no idea about","What’s hard for you to say out loud at work","Who can save you years of digging"],"pg":[7,10]},
+"Aldebaran":{"q":"It’s a pity that even your nearest and dearest sometimes need an interpreter.","l":["What to ask for after a rift with someone you love","What to say first in love","Why people at work hear more than you meant","Whose spark brings your ideas to life"],"pg":[7,10]},
+"Centaurian":{"q":"You’ve brought so many people over their mountains that your own summit keeps getting put off.","l":["When to make camp, and what to take out of the pack","What the one walking next to you is waiting to hear","Why it’s hard to answer when someone asks about your dreams","The open-hearted people you’ve been missing"],"pg":[7,10]},
+"Herculean":{"q":"The resentment piles up quietly until one day you blow up over nothing.","l":["What to ask yourself before you pick up one more burden","How to stop missing each other while you sit side by side","What you’d love to hear at work","Whose short, simple answers you need"],"pg":[4,7]},
+"Anunnaki":{"q":"Giving someone half the world is easier for you than saying “I love you.”","l":["What to do when everything’s going sideways","What the person you love wants more than a rescue","How many reasons a decision really needs","The big-hearted people you’re waiting for"],"pg":[7,10]},
+"Hyperborean":{"q":"Then you lie awake picking apart your every step.","l":["How to shrink a fear to a size you can handle","What the people you love would like to know about you","Why it’s nerve-racking to explain a decision on the spot","Whose bold ideas bring out your adventurous side"],"pg":[7,10]}};
+function offerHTML(n){
+  const f=OFFERS[n],s=slug(n),pic=p=>`<img src="portrait/${s}-${p}.jpg" alt="" width="480" height="720">`;
+  return `<div class="gift offer"><div class="offer-in">
+    <div class="fan" aria-hidden="true">${f.pg.map(pic).join('')}${pic(1)}</div>
+    <div class="offer-tx">
+      <h2>Your ${esc(n)} portrait</h2>
+      <blockquote>“${esc(f.q.replace(/“/g,'‘').replace(/”/g,'’'))}”</blockquote>
+      <p>Your portrait goes on from here:</p>
+      <ul>${f.l.concat('Four steps to start with').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <a class="btn btn-lime big" id="pdf" href="${pdfLink(n)}">Get my portrait · ${PRICE}</a>
+      <p class="offer-note">Illustrated PDF, 12 pages, by Alexandra</p>
+    </div></div></div>`;
+}
+
 function result(){
   const o=origin,s=slug(o.name);
   $('result').innerHTML=`${oli?'<div class="oli">Oli now knows your Origin. <a href="https://twinfrequency.io/oli/">Return to Oli</a></div>':''}
   <div class="res-hero dark"><div class="wrap">
-    <div><p class="res-eyebrow">Your origin has been revealed</p><h1 class="h1" tabindex="-1">${esc(o.name)}</h1><p class="lead">${esc(plain(o.resonance))}</p>
-      <button class="btn btn-lime big" id="share">Save your origin card</button></div>
+    <div><p class="res-eyebrow">Your origin has been revealed</p><h1 class="h1" tabindex="-1">${esc(o.name)}</h1><p class="lead">${esc(plain(o.resonance))}</p></div>
     <div class="pair"><img src="origins/${s}-f.jpg" alt=""><img src="origins/${s}-m.jpg" alt=""></div>
   </div></div>
   <div class="res-body">
@@ -266,7 +305,8 @@ function result(){
     <div class="res-card"><h2>Your Creative Force</h2><p>${esc(plain(o.creative))}</p></div>
     <div class="res-card"><h2>Your Growth Edge</h2><p>${esc(plain(o.growth))}</p></div>
   </div>
-  <div class="gift"><h2>Your full reading is ready</h2><p>A PDF written for your Origin, to keep and return to.</p><a class="btn btn-lime big" id="pdf" href="${pdfLink(o.name)}">Download your Full Origin Reading</a></div>
+  ${offerHTML(o.name)}
+  <div class="res-share"><button class="btn btn-blue" id="share">Save your origin card</button></div>
   ${bondHTML(o.name)}
   <div class="res-end"><button class="back" id="again">Begin again</button></div>`;
   $('pdf').onclick=e=>{e.preventDefault();ev('ss_origin_clicked_gumroad');const u=e.currentTarget.href;setTimeout(()=>location.href=u,LIVE?600:0);};
