@@ -1107,6 +1107,16 @@ function populateSelects() {
   }
 
 populateSelects();
+
+// Opened from the scan result (?me=lyran&with=orion): the chosen pair is set and its reading opens at once.
+(function openPairFromLink() {
+  const q = new URLSearchParams(location.search);
+  const find = s => TYPES.findIndex(t => t.name.toLowerCase().replace(/ /g, '-') === String(s || '').toLowerCase());
+  const a = find(q.get('me')), b = find(q.get('with'));
+  if (a >= 0) document.getElementById('type1').value = a;
+  if (b >= 0) document.getElementById('type2').value = b;
+  if (a >= 0 && b >= 0) calculate();
+})();
 </script>
 
 </body>
