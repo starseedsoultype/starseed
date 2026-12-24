@@ -175,33 +175,6 @@ const AXIS={up:-Math.PI/2, down:Math.PI/2, right:0, left:Math.PI};
 const RADII=[0,155,108,66,32];
 const WEIGHTS=[0,0.60,0.25,0.12,0.03];
 
-const GUMROAD_LINKS = {
-  "Сириус":          "https://starseedsoul.gumroad.com/l/siriusian",
-  "Плеяды":          "https://starseedsoul.gumroad.com/l/pleiadian",
-  "Лемурия":         "https://starseedsoul.gumroad.com/l/lemurian",
-  "Кассиопея":       "https://starseedsoul.gumroad.com/l/cassiopeian",
-  "Процион":         "https://starseedsoul.gumroad.com/l/procyonian",
-  "Лира":            "https://starseedsoul.gumroad.com/l/lyran",
-  "Арктур":          "https://starseedsoul.gumroad.com/l/arcturian",
-  "Орион":           "https://starseedsoul.gumroad.com/l/orion",
-  "Вега":            "https://starseedsoul.gumroad.com/l/vegan",
-  "Зета Ретикули":    "https://starseedsoul.gumroad.com/l/zeta-reticulan",
-  "Эпсилон Эридана":  "https://starseedsoul.gumroad.com/l/epsilon-eridan",
-  "Атлантида":       "https://starseedsoul.gumroad.com/l/atlantean",
-  "Андромеда":       "https://starseedsoul.gumroad.com/l/andromedan",
-  "Полярис":  "https://starseedsoul.gumroad.com/l/polarisian",
-  "Нибиру":          "https://starseedsoul.gumroad.com/l/nibiruan",
-  "Египет":          "https://starseedsoul.gumroad.com/l/egyptian",
-  "Титан":           "https://starseedsoul.gumroad.com/l/titanian",
-  "Голубые Авианы":  "https://starseedsoul.gumroad.com/l/blue-avian",
-  "Тау Кита":         "https://starseedsoul.gumroad.com/l/tau-cetian",
-  "Альдебаран":      "https://starseedsoul.gumroad.com/l/aldebaran",
-  "Альфа Центавра":   "https://starseedsoul.gumroad.com/l/centaurian",
-  "Геркулес":        "https://starseedsoul.gumroad.com/l/herculean",
-  "Ануннаки":         "https://starseedsoul.gumroad.com/l/anunnaki",
-  "Гиперборея":      "https://starseedsoul.gumroad.com/l/hyperborean",
-};
-
 let current=12;
 
 // The shape and the texts come from the server; the page only draws them.
@@ -325,14 +298,6 @@ async function draw(idx){
   document.getElementById('typeName').textContent = typeName;
   document.getElementById('readingEyebrow').textContent = `Чтение Души · ${typeName}`;
   document.title = `${typeName} — Кристалл Души StarSeedSoul`;
-
-  const unlockBtn = document.getElementById('unlockBtn');
-  const gumroadUrl = GUMROAD_LINKS[typeName];
-  if (gumroadUrl && gumroadUrl.includes('REPLACE')) {
-    unlockBtn.href = 'quizru.html';
-  } else {
-    unlockBtn.href = gumroadUrl;
-  }
 
   [0,1,2,3].forEach(i=>{
     document.getElementById(`desc${i+1}text`).textContent=view.texts[i];
