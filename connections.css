@@ -1,0 +1,44 @@
+/* Connection library (connections.html, connections/*.html), StarSeed Intelligence look. Loads after si.css and pages.css. */
+.cx-hero{background:var(--bg-soft);padding:clamp(36px,7vh,80px) 0}
+.cx-hero .wrap{max-width:860px}
+.cx-hero h1{font-size:clamp(34px,4.2vw,54px);font-weight:300;line-height:1.15;color:var(--blue-deep)}
+.cx-hero .cx-sub{font-size:22.4px;font-weight:300;line-height:30px;margin:8px 0 18px}
+.cx-hero p{font-size:18px;line-height:28px;max-width:740px}
+.cx-list{padding:clamp(36px,6vh,72px) 0}
+.cx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cx{border:1px solid var(--line);border-radius:14px;padding:24px 28px 22px;background:#fff;color:var(--text);display:flex;flex-direction:column;transition:border-color .15s}
+a.cx:hover{border-color:var(--sky);text-decoration:none}
+a.cx:focus-visible,.cx-type .btn:focus-visible,.cx-cta .btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.cx-sym{font-size:28px;line-height:1.2;margin-bottom:8px;color:var(--blue)}
+.cx h2,.cx h3{font-size:24px;font-weight:500;line-height:30px;color:var(--blue)}
+.cx .cx-tag{font-size:17px;font-weight:300;line-height:24px;color:var(--muted);margin:2px 0 12px}
+.cx p{font-size:17px;line-height:26px;margin:0 0 12px}
+.cx-meter{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+.cx-meter span{font-size:16px;color:var(--muted)}
+.cx-meter b{font-size:18px;font-weight:600;color:var(--blue-deep)}
+.cx-meter i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cx-meter em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#AFFC41,#7FE0C8,#5DB4E8,#1F5FAE)}
+.cx-cta{background:linear-gradient(var(--blue-deep) 62%,#1F86D1);color:#fff;text-align:center;padding:clamp(40px,8vh,76px) 0}
+.cx-cta p{font-size:20px;font-weight:300;line-height:30px;max-width:640px;margin:0 auto 24px;text-wrap:balance}
+.cx-cta .btn{font-size:17px;padding:19px 40px}
+
+/* one connection type */
+.cx-type{background:radial-gradient(120% 140% at 85% 20%,#3A5F8C 0%,#1D3D66 38%,#0E2A4D 72%,#0A2140 100%);color:#fff;padding:clamp(28px,5vh,60px) 0 clamp(32px,6vh,64px)}
+.cx-type .wrap,.cx-read .wrap{max-width:860px}
+.cx-back{display:inline-block;font-size:16px;color:var(--ice);margin-bottom:clamp(14px,3vh,28px)}
+.cx-type .cx-sym{font-size:44px;color:#fff}
+.cx-type h1{font-size:clamp(38px,5vw,60px);font-weight:300;line-height:1.1;color:var(--lime)}
+.cx-type .cx-sub{font-size:22.4px;font-weight:300;line-height:30px;margin:10px 0 26px}
+.cx-type .cx-meter{max-width:440px;padding:0}
+.cx-type .cx-meter span{color:var(--ice-soft)}
+.cx-type .cx-meter b{color:#fff}
+.cx-type .cx-meter i{background:rgba(207,230,247,.22)}
+.cx-type .cx-meter em{background:var(--lime)}
+.cx-read{padding:clamp(36px,7vh,72px) 0}
+.cx-read h2{font-size:28.8px;font-weight:500;line-height:35px;color:var(--blue);margin:36px 0 12px}
+.cx-read h2:first-child{margin-top:0}
+.cx-read p{font-size:19px;line-height:1.6}
+.cx-rel{background:var(--bg-soft);padding:clamp(32px,6vh,60px) 0}
+.cx-rel .wrap{max-width:860px}
+.cx-rel h2.cx-relh{font-size:24px;font-weight:500;color:var(--blue-deep);margin-bottom:18px}
+@media (max-width:760px){.cx-grid{grid-template-columns:1fr}.cx{padding:20px 20px 18px}.cx-read h2{font-size:24px;line-height:30px}.cx-read p{font-size:18px}}

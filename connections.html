@@ -1,200 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Analytics 4 (no cookies) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-70C5S50WDL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-70C5S50WDL', { client_storage: 'none' });
+</script>
+<!-- TikTok Pixel (consent aware, see tiktok.js) -->
+<script src="/tiktok.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connection Types — StarSeedSoul</title>
 <meta name="description" content="Explore all 10 StarSeedSoul connection types. From Frequency Twins to Eternal Reflection, discover the hidden architecture shaping your relationships.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@200;300&display=swap">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-:root {
-  --bg:#0A0A0A; --bg2:#111111; --bg3:#161616;
-  --border:rgba(201,169,110,0.08); --border2:rgba(201,169,110,0.18);
-  --text:#E8E4DF; --text2:#C9C1B8; --text3:#7A7672; --text4:#5F5A55;
-  --gold:#C9A96E; --gold2:#E8D5A8;
-}
-html { scroll-behavior:smooth; }
-a { color:var(--gold2); text-decoration:none; }
-body { background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:100;
-  padding:20px 40px; display:flex; justify-content:space-between; align-items:center;
-  background:rgba(10,10,10,0.85);
-  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(201,169,110,0.06);
-}
-.nav-logo { font-size:16px; letter-spacing:4px; color:var(--gold); font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; text-decoration:none; text-transform:uppercase; }
-.nav-btn {
-  padding:8px 22px; border:1px solid rgba(201,169,110,0.2);
-  background:transparent; color:var(--gold);
-  font-family:'Inter',-apple-system,sans-serif; font-weight:300; font-size:11px; letter-spacing:3px;
-  text-transform:uppercase; text-decoration:none; transition:all 0.4s;
-}
-.nav-btn:hover { border-color:var(--gold); background:rgba(201,169,110,0.06); }
-
-.page-wrap { max-width:900px; margin:140px auto 80px; padding:0 24px; }
-
-.page-eyebrow { font-size:11px; letter-spacing:5px; color:var(--text4); text-transform:uppercase; margin-bottom:20px; }
-h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:clamp(28px,4vw,44px); color:var(--text); letter-spacing:2px; margin-bottom:20px; line-height:1.2; }
-.page-intro { font-size:15px; color:var(--text3); line-height:1.9; margin-bottom:64px; font-weight:300; max-width:600px; }
-
-.divider { height:1px; background:linear-gradient(90deg,transparent,rgba(201,169,110,0.15),transparent); margin-bottom:48px; }
-
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1px; background:var(--border); border:1px solid var(--border); }
-
-.card {
-  background:var(--bg); padding:32px 28px;
-  transition:background 0.3s;
-  text-decoration:none; display:block;
-}
-.card:hover { background:var(--bg2); }
-.card-symbol { font-size:22px; margin-bottom:14px; }
-.card-title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:22px; color:var(--text); letter-spacing:1px; margin-bottom:8px; line-height:1.2; }
-.card-descriptor { font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:16px; font-weight:300; }
-.card-body { font-size:13px; color:var(--text3); line-height:1.7; font-weight:300; }
-.card-tension { font-size:11px; color:var(--text4); margin-top:16px; letter-spacing:1px; }
-
-.cta-box { margin-top:64px; padding:48px 40px; background:var(--bg2); border:1px solid var(--border); text-align:center; }
-.cta-box p { font-size:15px; color:var(--text2); line-height:1.8; margin-bottom:28px; font-weight:300; max-width:520px; margin-left:auto; margin-right:auto; }
-.btn-solid {
-  display:inline-block; padding:16px 32px; background:var(--gold); color:#000;
-  font-family:'Inter',-apple-system,sans-serif; font-weight:400; font-size:12px; letter-spacing:3px;
-  text-transform:uppercase; text-decoration:none; transition:all 0.3s;
-}
-.btn-solid:hover { background:var(--gold2); }
-
-footer { border-top:1px solid var(--border); padding:48px 24px; text-align:center; margin-top:80px; }
-.footer-logo { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:20px; letter-spacing:4px; color:var(--gold); margin-bottom:12px; text-transform:uppercase; }
-.footer-copy { font-size:11px; color:var(--text4); letter-spacing:2px; margin-bottom:6px; font-weight:300; }
-.footer-contact { font-size:12px; color:var(--text4); font-weight:300; margin-top:8px; }
-.footer-contact a { color:var(--text4); text-decoration:none; }
-.footer-contact a:hover { color:var(--text3); }
-</style>
+<link rel="stylesheet" href="si.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="connections.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-logo">StarSeedSoul</a>
-  <a href="connection-quiz.html" class="nav-btn">Calculate Your Bond</a>
-</nav>
-
-<div class="page-wrap">
-  <div class="page-eyebrow">Connection Library</div>
-  <h1>The 10 Connection Types</h1>
-  <p class="page-intro">Every relationship between two soul types falls into one of ten structural categories. Each category describes a distinct dynamic, with its own quality of pull, its own recurring patterns, and its own particular gifts and costs. These are not judgments. They are maps.</p>
-
-  <div class="divider"></div>
-
-  <div class="grid">
-
-    <a href="connections/frequency-twins.html" class="card">
-      <div class="card-symbol">⚡</div>
-      <div class="card-title">Frequency Twins</div>
-      <div class="card-descriptor">The Complete Reflection</div>
-      <div class="card-body">Every layer of one soul perfectly complements the other. The rarest and most frictionless dynamic in the system.</div>
-      <div class="card-tension">Tension level: 5%</div>
-    </a>
-
-    <a href="connections/twin-stars.html" class="card">
-      <div class="card-symbol">🌟</div>
-      <div class="card-title">Twin Stars</div>
-      <div class="card-descriptor">Deep Complementarity and Shared Resonance</div>
-      <div class="card-body">Two layers in perfect complement, two in shared resonance. A bond that completes and mirrors simultaneously.</div>
-      <div class="card-tension">Tension level: 15%</div>
-    </a>
-
-    <a href="connections/cosmic-flow.html" class="card">
-      <div class="card-symbol">✨</div>
-      <div class="card-title">Cosmic Flow</div>
-      <div class="card-descriptor">The Natural Rhythm</div>
-      <div class="card-body">A sustainable current of mutual support. These souls generate energy for each other without conscious effort.</div>
-      <div class="card-tension">Tension level: 25%</div>
-    </a>
-
-    <a href="connections/mirror-portals.html" class="card">
-      <div class="card-symbol">🪞</div>
-      <div class="card-title">Mirror Portals</div>
-      <div class="card-descriptor">Inspiration with an Edge</div>
-      <div class="card-body">Strong pull and genuine recognition alongside a persistent gap. Inspiring, but always carrying an edge.</div>
-      <div class="card-tension">Tension level: 35%</div>
-    </a>
-
-    <a href="connections/celestial-mentor.html" class="card">
-      <div class="card-symbol">📚</div>
-      <div class="card-title">Celestial Mentor</div>
-      <div class="card-descriptor">The Teaching Dynamic</div>
-      <div class="card-body">Real gifts alongside real friction. One soul holds natural authority in areas where the other is still learning.</div>
-      <div class="card-tension">Tension level: 50%</div>
-    </a>
-
-    <a href="connections/karmic-bonds.html" class="card">
-      <div class="card-symbol">🔗</div>
-      <div class="card-title">Karmic Bonds</div>
-      <div class="card-descriptor">The Magnetic Return</div>
-      <div class="card-body">Enough connection to keep drawing them together, enough friction to make it consistently unresolved.</div>
-      <div class="card-tension">Tension level: 60%</div>
-    </a>
-
-    <a href="connections/shadow-contracts.html" class="card">
-      <div class="card-symbol">🌓</div>
-      <div class="card-title">Shadow Contracts</div>
-      <div class="card-descriptor">The Activating Mirror</div>
-      <div class="card-body">These relationships surface what is unresolved. The activation is real, and so is the difficulty.</div>
-      <div class="card-tension">Tension level: 70%</div>
-    </a>
-
-    <a href="connections/black-holes.html" class="card">
-      <div class="card-symbol">🕳</div>
-      <div class="card-title">Black Holes</div>
-      <div class="card-descriptor">The Intense Depletion</div>
-      <div class="card-body">Enormous charge, structural depletion. The pull is intense because the unmet need is so strongly activated.</div>
-      <div class="card-tension">Tension level: 80%</div>
-    </a>
-
-    <a href="connections/star-alchemy.html" class="card">
-      <div class="card-symbol">⚖️</div>
-      <div class="card-title">Star Alchemy</div>
-      <div class="card-descriptor">The Crucible of Transformation</div>
-      <div class="card-body">Maximum structural opposition. These are the relationships that fundamentally change who you are.</div>
-      <div class="card-tension">Tension level: 95%</div>
-    </a>
-
-    <a href="connections/eternal-reflection.html" class="card">
-      <div class="card-symbol">♾</div>
-      <div class="card-title">Eternal Reflection</div>
-      <div class="card-descriptor">The Perfect Mirror</div>
-      <div class="card-body">The same soul type meeting itself. Total recognition, zero friction, and no expansion through difference.</div>
-      <div class="card-tension">Tension level: 0%</div>
-    </a>
-
+<header class="header">
+  <div class="utilbar">
+    <div class="util-links">
+      <a class="lang" href="ruconnections.html">RU</a>
+      <a href="partners.html">Partner program</a>
+      <a href="mailto:timsocion@gmail.com">Contact</a>
+    </div>
+    <a class="util-cta" href="quiz.html">Begin your Origin Scan</a>
   </div>
+  <div class="wrap navrow">
+    <a class="wordmark" href="index.html"><b>StarSeed</b> <span>Intelligence</span></a>
+    <nav class="nav" id="nav">
+      <a href="origins.html">Origins</a>
+      <a href="connections.html" aria-current="page">Connections</a>
+      <a href="quiz.html#bond">Bond Calculator</a>
+      <a href="index.html#readings">Readings</a>
+      <a href="index.html#practitioners">For practitioners</a>
+      <a href="https://twinfrequency.io">TwinF App</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  </div>
+</header>
 
-  <div class="cta-box">
+<main>
+  <section class="cx-hero"><div class="wrap">
+    <h1>The 10 Connection Types</h1>
+    <p class="cx-sub">Connection Library</p>
+    <p>Every relationship between two soul types falls into one of ten structural categories. Each category describes a distinct dynamic, with its own quality of pull, its own recurring patterns, and its own particular gifts and costs. These are not judgments. They are maps.</p>
+  </div></section>
+  <section class="cx-list"><div class="wrap">
+    <div class="cx-grid">
+      <a class="cx" href="connections/frequency-twins.html">
+        <div class="cx-sym" aria-hidden="true">⚡</div>
+        <h2>Frequency Twins</h2><p class="cx-tag">The Complete Reflection</p>
+        <p>Every layer of one soul perfectly complements the other. The rarest and most frictionless dynamic in the system.</p>
+        <div class="cx-meter"><span>Tension level</span><b>5%</b><i><em style="width:5%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/twin-stars.html">
+        <div class="cx-sym" aria-hidden="true">🌟</div>
+        <h2>Twin Stars</h2><p class="cx-tag">Deep Complementarity and Shared Resonance</p>
+        <p>Two layers in perfect complement, two in shared resonance. A bond that completes and mirrors simultaneously.</p>
+        <div class="cx-meter"><span>Tension level</span><b>15%</b><i><em style="width:15%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/cosmic-flow.html">
+        <div class="cx-sym" aria-hidden="true">✨</div>
+        <h2>Cosmic Flow</h2><p class="cx-tag">The Natural Rhythm</p>
+        <p>A sustainable current of mutual support. These souls generate energy for each other without conscious effort.</p>
+        <div class="cx-meter"><span>Tension level</span><b>25%</b><i><em style="width:25%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/mirror-portals.html">
+        <div class="cx-sym" aria-hidden="true">🪞</div>
+        <h2>Mirror Portals</h2><p class="cx-tag">Inspiration with an Edge</p>
+        <p>Strong pull and genuine recognition alongside a persistent gap. Inspiring, but always carrying an edge.</p>
+        <div class="cx-meter"><span>Tension level</span><b>35%</b><i><em style="width:35%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/celestial-mentor.html">
+        <div class="cx-sym" aria-hidden="true">📚</div>
+        <h2>Celestial Mentor</h2><p class="cx-tag">The Teaching Dynamic</p>
+        <p>Real gifts alongside real friction. One soul holds natural authority in areas where the other is still learning.</p>
+        <div class="cx-meter"><span>Tension level</span><b>50%</b><i><em style="width:50%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/karmic-bonds.html">
+        <div class="cx-sym" aria-hidden="true">🔗</div>
+        <h2>Karmic Bonds</h2><p class="cx-tag">The Magnetic Return</p>
+        <p>Enough connection to keep drawing them together, enough friction to make it consistently unresolved.</p>
+        <div class="cx-meter"><span>Tension level</span><b>60%</b><i><em style="width:60%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/shadow-contracts.html">
+        <div class="cx-sym" aria-hidden="true">🌓</div>
+        <h2>Shadow Contracts</h2><p class="cx-tag">The Activating Mirror</p>
+        <p>These relationships surface what is unresolved. The activation is real, and so is the difficulty.</p>
+        <div class="cx-meter"><span>Tension level</span><b>70%</b><i><em style="width:70%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/black-holes.html">
+        <div class="cx-sym" aria-hidden="true">🕳</div>
+        <h2>Black Holes</h2><p class="cx-tag">The Intense Depletion</p>
+        <p>Enormous charge, structural depletion. The pull is intense because the unmet need is so strongly activated.</p>
+        <div class="cx-meter"><span>Tension level</span><b>80%</b><i><em style="width:80%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/star-alchemy.html">
+        <div class="cx-sym" aria-hidden="true">⚖️</div>
+        <h2>Star Alchemy</h2><p class="cx-tag">The Crucible of Transformation</p>
+        <p>Maximum structural opposition. These are the relationships that fundamentally change who you are.</p>
+        <div class="cx-meter"><span>Tension level</span><b>95%</b><i><em style="width:95%"></em></i></div>
+      </a>
+      <a class="cx" href="connections/eternal-reflection.html">
+        <div class="cx-sym" aria-hidden="true">♾</div>
+        <h2>Eternal Reflection</h2><p class="cx-tag">The Perfect Mirror</p>
+        <p>The same soul type meeting itself. Total recognition, zero friction, and no expansion through difference.</p>
+        <div class="cx-meter"><span>Tension level</span><b>0%</b><i><em style="width:2%"></em></i></div>
+      </a>
+    </div>
+  </div></section>
+  <section class="cx-cta"><div class="wrap">
     <p>To find out which of these dynamics defines your most significant relationships, calculate your bond and receive a full reading.</p>
-    <a href="connection-quiz.html" class="btn-solid">Calculate Your Bond</a>
-  </div>
-</div>
+    <a class="btn btn-lime" href="connection-quiz.html">Calculate Your Bond</a>
+  </div></section>
+</main>
 
-<footer>
-  <div class="footer-logo">Star<span>Seed</span>Soul</div>
-  <div class="footer-copy">© 2026 StarSeedSoul · Alexandra</div>
-  <div class="footer-contact">
-    Instagram: <a href="https://instagram.com/starseedsoul.type" target="_blank">@starseedsoul.type</a>
-    &nbsp;·&nbsp;
-    <a href="mailto:timsocion@gmail.com">timsocion@gmail.com</a>
-  </div>
-  <div class="footer-contact">
-    <a href="privacy.html">Privacy Policy</a>
-    &nbsp;·&nbsp;
-    <a href="terms.html">Terms of Service</a>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <a class="wordmark" href="index.html"><b>StarSeed</b> <span>Intelligence</span></a>
+        <p class="footer-tag">24 Origins, 10 connection types, and one map that hands you back to yourself.</p>
+      </div>
+      <div>
+        <h4>System</h4>
+        <a href="about-the-system.html">About the system</a>
+        <a href="origins.html">All 24 Origins</a>
+        <a href="quiz.html#bond">Connection types</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="blog.html">Journal</a>
+      </div>
+      <div>
+        <h4>Tools</h4>
+        <a href="https://www.starseedsoultype.com/cards.html">Metaphor Cards</a>
+        <a href="https://starseedsoul.gumroad.com/l/free">Twin Flame Guide</a>
+      </div>
+      <div>
+        <h4>Work with us</h4>
+        <a href="partners.html">Partner program</a>
+        <a href="workshop.html">Workshop</a>
+        <a href="https://forms.gle/bL1YKUWpbncTsoFa6">Origin Reader training</a>
+      </div>
+      <div>
+        <h4>Stay close</h4>
+        <a href="https://www.instagram.com/starseed.soultype/">Instagram</a>
+        <a href="https://t.me/starseedsoul">Telegram library</a>
+        <a href="mailto:timsocion@gmail.com">Email Alexandra</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 StarSeed Intelligence · Alexandra · <a href="privacy.html" style="display:inline">Privacy</a> · <a href="terms.html" style="display:inline">Terms</a></div>
   </div>
 </footer>
-
+<script>document.getElementById('menuBtn').onclick=()=>document.getElementById('nav').classList.toggle('open');</script>
 </body>
 </html>
