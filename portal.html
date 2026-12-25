@@ -19,200 +19,16 @@
 <link rel="icon" href="/icons/portal.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/portal-180.png">
 <title>Portal 11.11 · StarSeedSoul</title>
-<meta name="description" content="Portal 11.11. Seven questions, three minutes, one of 24 soul Origins.">
+<meta name="description" content="Portal 11.11. Four questions, three minutes, one of 24 soul Origins.">
 <meta property="og:title" content="Portal 11.11 · StarSeedSoul">
-<meta property="og:description" content="Seven questions. Three minutes. One of 24 soul Origins is yours.">
+<meta property="og:description" content="Four questions. Three minutes. One of 24 soul Origins is yours.">
 <meta property="og:image" content="https://www.starseedsoultype.com/portal.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@200;300;400&display=swap">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-:root {
-  --bg:#0A0A0A; --bg2:#111111;
-  --border:rgba(201,169,110,0.08); --border2:rgba(201,169,110,0.2);
-  --text:#E8E4DF; --text2:#C9C1B8; --text3:#7A7672; --text4:#5F5A55;
-  --gold:#C9A96E; --gold2:#E8D5A8;
-}
-html { scroll-behavior:smooth; }
-body { font-variant-numeric:lining-nums; background:var(--bg); color:var(--text); font-family:'Inter',-apple-system,sans-serif; font-weight:300; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-a { color:var(--gold2); }
-
-@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
-@keyframes fadeIn { to{opacity:1} }
-@keyframes drift { 0%,100%{transform:translateY(0);opacity:0.35} 50%{transform:translateY(8px);opacity:0.8} }
-
-/* SCREEN 1 · PORTAL */
-#portal { position:relative; height:100vh; height:100svh; min-height:520px; overflow:hidden; }
-#portal-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
-.portal-link {
-  position:relative; z-index:1; height:100%;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  text-align:center; text-decoration:none; color:inherit; padding:0 16px;
-  -webkit-tap-highlight-color:transparent;
-}
-.portal-title {
-  font-family:'Cormorant Garamond',Georgia,serif; font-weight:300;
-  font-size:clamp(44px,9vw,120px); letter-spacing:clamp(6px,1.6vw,22px);
-  color:var(--text); text-transform:uppercase; line-height:1.05;
-  opacity:0; animation:fadeUp 1.8s ease 0.4s forwards;
-  text-shadow:0 0 40px rgba(201,169,110,0.15); transition:text-shadow 0.6s;
-}
-.portal-title span { display:block; color:var(--gold); }
-.portal-link:hover .portal-title { text-shadow:0 0 60px rgba(201,169,110,0.4); }
-.portal-sub {
-  margin-top:28px; font-weight:200; font-size:11px; letter-spacing:6px;
-  text-transform:uppercase; color:var(--text4);
-  opacity:0; animation:fadeUp 1.8s ease 1s forwards;
-}
-.portal-enter {
-  margin-top:56px; font-size:10px; letter-spacing:5px; text-transform:uppercase;
-  color:var(--gold); padding:12px 32px; border:1px solid rgba(201,169,110,0.18);
-  opacity:0; animation:fadeIn 2s ease 1.8s forwards; transition:all 0.5s;
-}
-.portal-link:hover .portal-enter { border-color:var(--gold); background:rgba(201,169,110,0.06); }
-.scroll-cue {
-  position:absolute; left:50%; bottom:28px; z-index:2; margin-left:-12px;
-  width:24px; height:36px; display:flex; justify-content:center; text-decoration:none;
-  opacity:0; animation:fadeIn 2s ease 2.6s forwards;
-}
-.scroll-cue::before {
-  content:''; width:1px; height:28px; background:linear-gradient(to bottom,transparent,var(--gold));
-  animation:drift 2.6s ease-in-out infinite;
-}
-
-/* SHARED */
-.screen { position:relative; padding:120px 16px; border-top:1px solid var(--border); }
-.wrap { max-width:680px; margin:0 auto; }
-.eyebrow { font-size:11px; letter-spacing:5px; color:var(--text4); text-transform:uppercase; margin-bottom:22px; text-align:center; }
-.title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:clamp(28px,4.4vw,44px); line-height:1.25; letter-spacing:1px; color:var(--text); text-align:center; margin-bottom:28px; }
-.body { font-size:15px; line-height:1.9; color:var(--text2); text-align:center; margin-bottom:16px; }
-.muted { color:var(--text3); }
-.btn {
-  display:inline-block; font-family:'Inter',-apple-system,sans-serif; font-weight:300;
-  font-size:11px; letter-spacing:4px; text-transform:uppercase; text-decoration:none;
-  color:var(--bg); background:var(--gold); border:1px solid var(--gold);
-  padding:16px 40px; cursor:pointer; transition:all 0.4s;
-}
-.btn:hover { background:var(--gold2); border-color:var(--gold2); }
-.btn-ghost { color:var(--gold); background:transparent; border-color:rgba(201,169,110,0.3); }
-.btn-ghost:hover { background:rgba(201,169,110,0.08); border-color:var(--gold); color:var(--gold); }
-.center { text-align:center; }
-.reveal { opacity:0; transform:translateY(24px); transition:opacity 1.2s ease, transform 1.2s ease; }
-.reveal.on { opacity:1; transform:none; }
-
-/* SCREEN 2 · WHAT IT IS */
-.facts { display:flex; justify-content:center; gap:48px; margin:44px 0 48px; flex-wrap:wrap; }
-.fact { text-align:center; min-width:90px; }
-.fact-num { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:46px; color:var(--gold); line-height:1; }
-.fact-label { margin-top:10px; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text3); }
-.free-note { margin-top:16px; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text4); }
-
-/* SCREEN 3 · ALEXANDRA */
-#alexandra { background:var(--bg2); }
-.me { display:grid; grid-template-columns:300px 1fr; gap:40px; align-items:center; max-width:760px; margin:0 auto 72px; }
-.me img { width:100%; height:auto; display:block; border-radius:4px; opacity:0.95; }
-.me-name { font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:300; color:var(--text); margin-bottom:6px; }
-.me-role { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text4); margin-bottom:22px; line-height:1.9; }
-.me-note { margin-top:18px; font-size:14px; line-height:1.8; color:var(--text3); }
-.me-quote { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:20px; line-height:1.6; color:var(--text2); }
-
-.choices { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:860px; margin:0 auto; }
-.choice { border:1px solid var(--border2); background:var(--bg); padding:40px 32px; display:flex; flex-direction:column; }
-.choice-label { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--text4); margin-bottom:14px; }
-.choice-title { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:28px; color:var(--text); margin-bottom:16px; }
-.choice-body { font-size:14px; line-height:1.85; color:var(--text2); margin-bottom:12px; }
-.choice ul { list-style:none; margin:4px 0 24px; }
-.choice li { font-size:14px; line-height:1.7; color:var(--text2); padding-left:18px; position:relative; margin-bottom:8px; }
-.choice li::before { content:'✦'; position:absolute; left:0; top:1px; font-size:9px; color:var(--gold); }
-.price { font-family:'Cormorant Garamond',Georgia,serif; font-size:40px; font-weight:300; letter-spacing:2px; color:var(--gold); margin-top:auto; }
-.price-note { font-size:11px; color:var(--text4); letter-spacing:1px; margin:4px 0 24px; }
-.choice .btn { text-align:center; }
-
-form { display:flex; flex-direction:column; gap:14px; margin-top:4px; flex:1; }
-label.f { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--text3); display:block; margin-bottom:6px; }
-input[type=text], input[type=email], textarea {
-  width:100%; background:transparent; border:1px solid rgba(201,169,110,0.18); color:var(--text);
-  font-family:'Inter',-apple-system,sans-serif; font-weight:300; font-size:16px; padding:12px 14px; border-radius:0;
-  transition:border-color 0.3s;
-}
-input:focus, textarea:focus { outline:none; border-color:var(--gold); }
-textarea { min-height:120px; resize:vertical; line-height:1.6; }
-.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-.agree { display:flex; gap:10px; align-items:flex-start; font-size:12px; line-height:1.6; color:var(--text3); cursor:pointer; }
-.agree input { margin-top:3px; accent-color:var(--gold); }
-.form-error { display:none; font-size:13px; color:#E0A08A; }
-.success { display:none; text-align:center; padding:24px 0; }
-.success h3 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:28px; color:var(--gold); margin-bottom:10px; }
-.success p { font-size:14px; color:var(--text2); line-height:1.8; }
-
-footer { padding:48px 16px; text-align:center; border-top:1px solid var(--border); }
-.foot-logo { font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:14px; }
-footer p { font-size:11px; letter-spacing:2px; color:var(--text4); }
-footer a { color:var(--text3); text-decoration:none; }
-
-
-/* TESTIMONIALS · WHAT SHIFTED */
-.shifted { max-width:900px; margin:0 auto 80px; padding:52px 40px 44px; border:1px solid var(--border2); background:rgba(10,10,10,0.42); }
-.shifted-intro { max-width:620px; margin:0 auto 34px; text-align:center; }
-.shifted-kicker { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--text4); margin-bottom:18px; }
-.shifted-intro h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:clamp(32px,5vw,52px); letter-spacing:1px; color:var(--text); margin-bottom:14px; }
-.shifted-intro p { font-size:14px; line-height:1.8; color:var(--text2); }
-.shifted-questions { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:0 auto 38px; }
-.shifted-question { appearance:none; border:1px solid rgba(201,169,110,0.22); background:transparent; color:var(--text3); font:300 10px/1.3 'Inter',-apple-system,sans-serif; letter-spacing:1.3px; padding:11px 14px; cursor:pointer; transition:all .35s; }
-.shifted-question:hover, .shifted-question:focus-visible { color:var(--gold2); border-color:var(--gold); outline:none; }
-.shifted-question[aria-selected="true"] { color:var(--bg); background:var(--gold); border-color:var(--gold); }
-.shifted-story { max-width:720px; margin:0 auto; }
-.shifted-step { position:relative; padding:0 0 24px 28px; border-left:1px solid rgba(201,169,110,0.28); }
-.shifted-step:last-of-type { padding-bottom:0; border-left-color:transparent; }
-.shifted-step::before { content:''; position:absolute; left:-4px; top:3px; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 4px rgba(201,169,110,0.08); }
-.shifted-step-label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
-.shifted-step p { font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; line-height:1.45; color:var(--text); }
-.shifted-source { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:30px; padding-top:20px; border-top:1px solid var(--border); }
-.shifted-source span { font-size:11px; letter-spacing:2px; color:var(--text3); }
-.shifted-count { color:var(--gold) !important; white-space:nowrap; }
-.shifted-pulses { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 24px; margin:44px auto 0; padding-top:26px; border-top:1px solid var(--border); }
-.shifted-pulse { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:17px; color:var(--text2); }
-@media (max-width:720px) {
-  .shifted { margin-bottom:56px; padding:38px 20px 32px; }
-  .shifted-questions { justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; margin-left:-4px; margin-right:-4px; padding:2px 4px 8px; scrollbar-width:none; }
-  .shifted-questions::-webkit-scrollbar { display:none; }
-  .shifted-question { flex:0 0 auto; }
-  .shifted-step p { font-size:20px; }
-  .shifted-source { align-items:flex-start; flex-direction:column; gap:10px; }
-  .shifted-pulses { align-items:center; flex-direction:column; gap:8px; }
-}
-
-@media (max-width:720px) {
-  .screen { padding:80px 16px; }
-  .me { grid-template-columns:1fr; text-align:center; gap:24px; margin-bottom:48px; }
-  .me img { max-width:320px; margin:0 auto; }
-  .choices { grid-template-columns:1fr; }
-  .choice { padding:32px 22px; }
-  .facts { gap:28px; }
-  .btn { display:block; text-align:center; padding:16px 20px; }
-}
-/* FINAL · WHY STEP THROUGH */
-#why { text-align:center; }
-#why .wrap { max-width:900px; }
-.why-row { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:760px; margin:8px auto 52px; }
-.why-item { font-family:'Cormorant Garamond',Georgia,serif; font-size:21px; line-height:1.35; color:var(--text); }
-.why-item::before { content:'✦'; display:block; font-size:11px; color:var(--gold); margin-bottom:12px; }
-.why-deeper { max-width:620px; margin:0 auto 52px; padding:24px 0; border-top:1px solid rgba(201,169,110,0.22); border-bottom:1px solid rgba(201,169,110,0.22); }
-.why-deeper-label { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text3); margin-bottom:12px; }
-.why-deeper-list { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:22px; color:var(--gold2); }
-.why-deeper-list span { color:var(--text4); font-style:normal; margin:0 10px; }
-.why-note { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text4); margin-bottom:22px; }
-@media (max-width:720px) {
-  .why-row { grid-template-columns:1fr; gap:22px; margin-bottom:40px; }
-  .why-deeper-list { font-size:20px; line-height:1.7; }
-  .why-deeper-list span { display:block; height:0; overflow:hidden; margin:0; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .reveal { opacity:1; transform:none; transition:none; }
-}
-</style>
+<link rel="stylesheet" href="si.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="portal.css">
 </head>
 <body>
+<header class="pt-head"><div class="wrap"><a class="wordmark" href="index.html"><b>StarSeed</b> <span>Intelligence</span></a></div></header>
 
 <!-- SCREEN 1 · PORTAL -->
 <section id="portal">
@@ -220,7 +36,7 @@ footer a { color:var(--text3); text-decoration:none; }
   <a href="quiz.html" class="portal-link js-scan" data-where="hero" aria-label="Enter Portal 11.11">
     <h1 class="portal-title">Portal<span>11.11</span></h1>
     <div class="portal-sub">intuitive · silent · exact</div>
-    <div class="portal-enter">Enter</div>
+    <div class="portal-enter btn btn-lime">Enter</div>
   </a>
   <a href="#scan" class="scroll-cue" aria-label="Scroll down"></a>
 </section>
@@ -231,14 +47,14 @@ footer a { color:var(--text3); text-decoration:none; }
     <div class="eyebrow">The Origin Scan</div>
     <h2 class="title">24 soul origins.<br>One of them is yours.</h2>
     <p class="body">Your soul arrived here carrying a specific frequency. The Scan is a map of something that was already there before you had words for it.</p>
-    <p class="body muted">Answer seven questions. At the end your Origin is named, and you receive a personal preview of your Soul Frequency reading.</p>
+    <p class="body muted">Answer four questions. At the end your Origin is named, and you receive a personal preview of your Soul Frequency reading.</p>
     <div class="facts">
-      <div class="fact"><div class="fact-num">7</div><div class="fact-label">questions</div></div>
+      <div class="fact"><div class="fact-num">4</div><div class="fact-label">questions</div></div>
       <div class="fact"><div class="fact-num">3</div><div class="fact-label">minutes</div></div>
       <div class="fact"><div class="fact-num">24</div><div class="fact-label">origins</div></div>
     </div>
     <div class="center">
-      <a href="quiz.html" class="btn js-scan" data-where="explain">Enter the Portal</a>
+      <a href="quiz.html" class="btn btn-lime js-scan" data-where="explain">Enter the Portal</a>
       <div class="free-note">Free · Instant</div>
     </div>
   </div>
@@ -311,7 +127,7 @@ footer a { color:var(--text3); text-decoration:none; }
       </ul>
       <div class="price">$111</div>
       <div class="price-note">45 minute session · Only a few slots per month</div>
-      <a href="https://cal.com/starseedsoul-typology-nctndd/starseed" class="btn" id="book-btn">Book an Origin Session</a>
+      <a href="https://cal.com/starseedsoul-typology-nctndd/starseed" class="btn btn-blue" id="book-btn">Book an Origin Session</a>
     </div>
 
     <div class="choice reveal">
@@ -351,13 +167,13 @@ footer a { color:var(--text3); text-decoration:none; }
     <div class="why-deeper-list">your shadow<span>·</span>how you love<span>·</span>your path</div>
   </div>
   <div class="center reveal">
-    <div class="why-note">Seven questions · Three minutes · Free</div>
-    <a href="quiz.html" class="btn js-scan" data-where="final">Enter the Portal</a>
+    <div class="why-note">Four questions · Three minutes · Free</div>
+    <a href="quiz.html" class="btn btn-lime js-scan" data-where="final">Enter the Portal</a>
   </div>
 </section>
 
-<footer>
-  <div class="foot-logo">StarSeedSoul</div>
+<footer class="footer pt-foot">
+  <div class="foot-logo wordmark"><b>StarSeed</b> <span>Intelligence</span></div>
   <p><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
   <p style="margin-top:10px;">© 2026 StarSeedSoul · Alexandra</p>
 </footer>
@@ -481,106 +297,100 @@ footer a { color:var(--text3); text-decoration:none; }
 </script>
 
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const heroCanvas = document.getElementById('portal-canvas');
+const heroRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, antialias: true, alpha: true });
+heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+heroRenderer.toneMappingExposure = 1.0;
 
-// Same figure as the index hero
-const canvas = document.getElementById('portal-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
+const heroScene = new THREE.Scene();
+const heroCamera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+heroCamera.position.set(0, 0, 4);
 
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-camera.position.set(0, 0, 5);
-
-const group = new THREE.Group();
+const heroGroup = new THREE.Group();
 
 const coreGeo = new THREE.IcosahedronGeometry(0.65, 0);
 const coreMat = new THREE.MeshPhysicalMaterial({
-  color: 0x1a1a1a, metalness: 0.95, roughness: 0.1,
+  color: 0x1D4E7E, metalness: 0.9, roughness: 0.15,
+  emissive: 0x3FD0E6, emissiveIntensity: 0.15,
   clearcoat: 1.0, clearcoatRoughness: 0.05, reflectivity: 1.0, envMapIntensity: 0.5,
 });
-group.add(new THREE.Mesh(coreGeo, coreMat));
+heroGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
 const shellGeo = new THREE.IcosahedronGeometry(1.0, 1);
 const shellMat = new THREE.MeshPhysicalMaterial({
-  color: 0x222222, metalness: 0.1, roughness: 0.0,
+  color: 0x3A78C2, metalness: 0.1, roughness: 0.0,
   transmission: 0.85, thickness: 0.5, clearcoat: 1.0, clearcoatRoughness: 0.0,
-  ior: 1.5, transparent: true, opacity: 0.4, envMapIntensity: 0.3,
+  ior: 1.5, transparent: true, opacity: 0.28, envMapIntensity: 0.3,
+  flatShading: true, specularIntensity: 1.0,
 });
+shellMat.envMap = new THREE.PMREMGenerator(heroRenderer).fromScene(new RoomEnvironment(), 0.04).texture;
+shellMat.envMapIntensity = 0.5;
 const shellMesh = new THREE.Mesh(shellGeo, shellMat);
-group.add(shellMesh);
+heroGroup.add(shellMesh);
 
 const ringGeo = new THREE.TorusGeometry(1.35, 0.008, 16, 64);
-const ringMat = new THREE.MeshStandardMaterial({ color: 0xC9A96E, metalness: 1, roughness: 0.3, emissive: 0xC9A96E, emissiveIntensity: 0.1 });
-const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+const ringMat = new THREE.MeshStandardMaterial({ color: 0xE4F6FF, metalness: 1, roughness: 0.5, emissive: 0xC6ECFF, emissiveIntensity: 0.25, transparent: true, opacity: 0.55 });
+const ringMesh = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.008, 16, 96), ringMat);
 ringMesh.rotation.x = Math.PI / 2;
-group.add(ringMesh);
+heroGroup.add(ringMesh);
 
 const ring2Mesh = new THREE.Mesh(ringGeo, ringMat);
 ring2Mesh.rotation.x = Math.PI / 2;
 ring2Mesh.rotation.y = Math.PI / 3;
-group.add(ring2Mesh);
+heroGroup.add(ring2Mesh);
 
-group.add(new THREE.LineSegments(
+heroGroup.add(new THREE.LineSegments(
   new THREE.EdgesGeometry(shellGeo),
-  new THREE.LineBasicMaterial({ color: 0xC9A96E, transparent: true, opacity: 0.12 })
+  new THREE.LineBasicMaterial({ color: 0x9DD3F5, transparent: true, opacity: 0.45 })
 ));
 
-scene.add(group);
-scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+heroScene.add(heroGroup);
+heroScene.add(new THREE.AmbientLight(0xffffff, 0.08));
 
-const dir = new THREE.DirectionalLight(0xC9A96E, 1.2);
-dir.position.set(3, 4, 5);
-scene.add(dir);
+const heroDir = new THREE.DirectionalLight(0x9DD3F5, 2.4);
+heroDir.position.set(3, 4, 5);
+heroScene.add(heroDir);
 
-const dir2 = new THREE.DirectionalLight(0x8A7444, 0.4);
-dir2.position.set(-4, -2, 3);
-scene.add(dir2);
-
-const beamMat = new THREE.MeshBasicMaterial({ color: 0xC9A96E, transparent: true, opacity: 0.2, side: THREE.DoubleSide });
-const beam = new THREE.Mesh(new THREE.PlaneGeometry(0.004, 6), beamMat);
-scene.add(beam);
+const heroDir2 = new THREE.DirectionalLight(0x5DB4E8, 1.0);
+heroDir2.position.set(-4, -2, 3);
+heroScene.add(heroDir2);
 
 let mouseX = 0, mouseY = 0;
 document.addEventListener('mousemove', (e) => {
   mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
   mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
 });
-document.addEventListener('touchmove', (e) => {
-  const t = e.touches[0]; if (!t) return;
-  mouseX = (t.clientX / window.innerWidth - 0.5) * 2;
-  mouseY = (t.clientY / window.innerHeight - 0.5) * 2;
-}, { passive: true });
 
-function resize() {
-  const w = canvas.parentElement.clientWidth;
-  const h = canvas.parentElement.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
+function resizeHero() {
+  const w = heroCanvas.clientWidth;
+  const h = heroCanvas.clientHeight;
+  if (!w || !h) return;
+  heroRenderer.setSize(w, h, false);
   // keep the figure inside narrow phone screens
-  camera.position.z = w < 600 ? 6.4 : 5;
-  camera.updateProjectionMatrix();
+  heroCamera.position.z = w < 600 ? 6.4 : 4.6;
+  heroCamera.aspect = w / h;
+  heroCamera.updateProjectionMatrix();
 }
-resize();
-window.addEventListener('resize', resize);
+resizeHero();
+window.addEventListener('resize', resizeHero);
 
 const clock = new THREE.Clock();
 (function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
-  group.rotation.y = t * 0.08 + mouseX * 0.15;
-  group.rotation.x = Math.sin(t * 0.05) * 0.1 + mouseY * 0.1;
+  heroGroup.rotation.y = t * 0.08 + mouseX * 0.15;
+  heroGroup.rotation.x = Math.sin(t * 0.05) * 0.1 + mouseY * 0.1;
   shellMesh.rotation.y = -t * 0.04;
   ringMesh.rotation.z = t * 0.06;
   ring2Mesh.rotation.z = -t * 0.04;
   ring2Mesh.rotation.x = Math.PI / 2 + t * 0.03;
-  beam.material.opacity = 0.12 + Math.sin(t * 0.5) * 0.06;
-  renderer.render(scene, camera);
+  heroRenderer.render(heroScene, heroCamera);
 })();
 </script>
 </body>

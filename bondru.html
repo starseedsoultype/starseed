@@ -17,240 +17,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Узнайте, какая частота возникает между двумя звёздными типами. Рисунок вашей связи и то, что за ним стоит.">
 <title>Калькулятор связи душ | StarSeed Soul</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;700&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --bg: #0A0A0A;
-  --bg2: #111111;
-  --gold: #C9A96E;
-  --gold2: #E8D5A8;
-  --text: #E8E4DF;
-  --text2: #C9C1B8;
-  --muted: #5F5A55;
-  --border: rgba(201,169,110,0.08);
-  --border2: rgba(201,169,110,0.18);
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', -apple-system, sans-serif;
-  font-weight: 300;
-  min-height: 100vh;
-  padding: 48px 20px 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  -webkit-font-smoothing: antialiased;
-}
-
-.eyebrow {
-  font-size: 10px; letter-spacing: 5px; color: var(--muted);
-  text-transform: uppercase; text-align: center; margin-bottom: 16px;
-}
-
-h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 38px; color: var(--text); letter-spacing: 4px;
-  text-align: center; font-weight: 300; margin-bottom: 6px;
-}
-
-.subtitle {
-  font-size: 10px; letter-spacing: 4px; color: var(--muted);
-  text-transform: uppercase; text-align: center; margin-bottom: 40px;
-}
-
-/* ── SELECTORS ── */
-.selectors {
-  display: flex; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center;
-}
-.selector-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.selector-label {
-  font-size: 10px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase;
-}
-select {
-  background: var(--bg2); border: 1px solid var(--border2); color: var(--text);
-  font-family: 'Inter', -apple-system, sans-serif; font-weight: 300;
-  font-size: 12px; padding: 10px 16px; cursor: pointer; outline: none;
-  min-width: 200px; appearance: none; text-align: center; letter-spacing: 1px;
-}
-select:focus { border-color: var(--gold); }
-
-.vs {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 24px; color: var(--muted); align-self: flex-end; padding-bottom: 10px;
-}
-
-.calc-btn {
-  padding: 14px 48px; border: 1px solid var(--border2); background: transparent;
-  color: var(--gold); font-family: 'Inter', -apple-system, sans-serif;
-  font-weight: 300; font-size: 11px; letter-spacing: 4px;
-  text-transform: uppercase; cursor: pointer; transition: all 0.2s;
-  margin-bottom: 40px;
-}
-.calc-btn:hover { background: rgba(201,169,110,0.06); border-color: var(--gold); }
-
-/* ── RESULT AREA ── */
-#result { width: 100%; max-width: 860px; display: none; flex-direction: column; align-items: center; }
-
-/* Bond banner */
-.bond-banner {
-  width: 100%; text-align: center; padding: 28px 20px;
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
-}
-.bond-symbol { font-size: 30px; margin-bottom: 10px; }
-.bond-name {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 28px; letter-spacing: 4px; margin-bottom: 8px; font-weight: 300;
-}
-.bond-tension {
-  font-size: 10px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase;
-}
-
-/* ── MERGED CRYSTAL ── */
-.merged-wrap {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 12px; margin-bottom: 32px; width: 100%;
-}
-.merged-labels {
-  display: flex; justify-content: space-between; width: 100%; max-width: 420px;
-  padding: 0 8px;
-}
-.merged-label { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.crystal-name {
-  font-size: 10px; letter-spacing: 3px; color: var(--text2); text-transform: uppercase;
-}
-.crystal-tagline {
-  font-size: 9px; color: var(--muted); text-align: center; max-width: 140px; line-height: 1.5;
-}
-
-/* ── FUNCTION GRID ── */
-.func-grid {
-  width: 100%; display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 10px; margin-bottom: 32px;
-}
-@media (min-width: 600px) {
-  .func-grid { grid-template-columns: repeat(4, 1fr); }
-}
-.func-cell {
-  background: var(--bg2); border: 1px solid var(--border); padding: 16px 12px;
-  text-align: center;
-}
-.func-cell .func-sym { font-size: 16px; margin-bottom: 6px; }
-.func-cell .func-name {
-  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-  margin-bottom: 6px; color: var(--text2);
-}
-.func-cell .pair-quality {
-  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
-  margin-bottom: 6px; font-weight: 300;
-}
-.func-cell .pair-desc { font-size: 9px; color: var(--muted); line-height: 1.6; }
-
-/* quality tones */
-.q-ideal    { color: #88ccaa !important; border-color: rgba(136,204,170,0.15) !important; }
-.q-harmonic { color: #88b8cc !important; border-color: rgba(136,184,204,0.15) !important; }
-.q-tandem   { color: var(--gold2) !important; border-color: var(--border2) !important; }
-.q-mirror   { color: var(--text2) !important; border-color: var(--border) !important; }
-.q-mismatch { color: var(--gold) !important; border-color: var(--border2) !important; }
-.q-trap     { color: #cc9966 !important; border-color: rgba(204,153,102,0.15) !important; }
-.q-conflict { color: #cc7766 !important; border-color: rgba(204,119,102,0.15) !important; }
-
-/* ── BOND DESCRIPTION ── */
-.bond-desc {
-  width: 100%; background: var(--bg2); border: 1px solid var(--border);
-  padding: 32px 28px; margin-bottom: 32px;
-}
-.bond-desc h3 {
-  font-size: 10px; letter-spacing: 4px; color: var(--muted);
-  text-transform: uppercase; margin-bottom: 20px;
-}
-.bond-desc p {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 18px; color: var(--text); line-height: 1.9;
-  margin-bottom: 16px; font-weight: 300;
-}
-.bond-desc p.blurred {
-  filter: blur(5px); user-select: none; -webkit-user-select: none;
-  pointer-events: none; color: var(--text2);
-}
-.bond-unlock {
-  display: block; margin-top: 20px; padding: 14px 24px; text-align: center;
-  background: var(--gold); color: #0A0A0A;
-  font-family: 'Inter', -apple-system, sans-serif; font-weight: 300; font-size: 11px;
-  letter-spacing: 4px; text-transform: uppercase; text-decoration: none;
-  transition: opacity 0.2s;
-}
-.bond-unlock:hover { opacity: 0.85; }
-.intro { max-width: 460px; text-align: center; font-size: 13px; line-height: 1.8; color: var(--text2); margin: 0 auto 28px; padding: 0 8px; }
-.intro a { color: var(--gold); }
-.bond-unlock-2 { background: transparent; color: var(--gold); border: 1px solid var(--border2); margin-top: 12px; }
-.bond-unlock { line-height: 1.5; }
-
-/* ── TENSION BAR ── */
-.tension-wrap { width: 100%; margin-bottom: 32px; }
-.tension-label {
-  font-size: 10px; letter-spacing: 4px; color: var(--muted);
-  text-transform: uppercase; margin-bottom: 10px; text-align: center;
-}
-.tension-bar-bg {
-  width: 100%; height: 2px; background: var(--bg2);
-  overflow: hidden; border-top: 1px solid var(--border);
-}
-.tension-bar-fill { height: 100%; transition: width 0.8s ease; }
-.tension-pct {
-  font-size: 10px; color: var(--muted); text-align: center;
-  margin-top: 8px; letter-spacing: 2px;
-}
-
-/* ── FOOTER ── */
-.result-footer {
-  font-size: 9px; color: var(--muted); letter-spacing: 4px;
-  text-transform: uppercase; margin-top: 8px;
-}
-
-/* ── NAV BUTTONS ── */
-.nav-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 520px; margin-top: 32px; }
-.btn-gold {
-  flex: 1; min-width: 180px; padding: 16px 20px; text-align: center;
-  background: transparent; border: 1px solid var(--border2); color: var(--gold);
-  font-family: 'Inter', -apple-system, sans-serif; font-weight: 300;
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-  text-decoration: none; transition: all 0.2s;
-}
-.btn-gold:hover { background: rgba(201,169,110,0.06); }
-
-@media(max-width: 520px) {
-  h1 { font-size: 30px; }
-  .bond-desc p { font-size: 16px; }
-  select { min-width: 160px; }
-}
-
-/* ── CERTIFICATE ── */
-.cert { margin-top: 28px; padding: 24px; border: 1px solid var(--border2); background: var(--bg2); text-align: center; }
-.cert h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: 22px; letter-spacing: 3px; color: var(--gold2); margin-bottom: 6px; }
-.cert-note { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 18px; }
-.cert-names { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
-.cert-names input {
-  background: var(--bg); border: 1px solid var(--border2); color: var(--text);
-  font-family: 'Inter', -apple-system, sans-serif; font-weight: 300; font-size: 13px;
-  padding: 10px 14px; outline: none; width: 170px; text-align: center; letter-spacing: 1px;
-}
-.cert-names input:focus { border-color: var(--gold); }
-#certCanvas { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto 18px; border: 1px solid var(--border2); }
-.cert-btn {
-  padding: 16px 44px; border: 0; border-radius: 999px; cursor: pointer; color: #111;
-  background: linear-gradient(90deg, #8799D6 0%, #C5A7CE 33%, #E9AEC9 55%, #F6BC79 82%, #F6C156 100%);
-  font-family: 'Inter', -apple-system, sans-serif; font-weight: 700; font-size: 16px;
-  letter-spacing: -0.5px; transition: opacity 0.2s, transform 0.2s;
-}
-.cert-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-</style>
+<link rel="stylesheet" href="si.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="bond.css">
 
 
 <!-- StarSeed Funnel Tracking -->
@@ -262,82 +31,126 @@ select:focus { border-color: var(--gold); }
 </head>
 <body>
 
-<div class="eyebrow">StarSeed Soul · Звёздное происхождение</div>
-<h1>Калькулятор связи душ</h1>
-<div class="subtitle">Как разные звёздные души ведут себя в отношениях</div>
-<p class="intro">Выберите любые два типа и посмотрите, что происходит между ними: где легко, где трудно и почему. Это можно читать как наблюдение за звёздными душами вообще. А можно подставить себя и близкого человека. Свой звёздный тип и звёздный тип партнёра можно узнать в <a href="quizru.html">звёздном сканере</a>.</p>
-
-<div class="selectors">
-  <div class="selector-block">
-    <div class="selector-label">Первый звёздный тип</div>
-    <select id="type1"></select>
+<header class="header">
+  <div class="utilbar">
+    <div class="util-links">
+      <a class="lang" href="/bond.html">EN</a>
+      <a href="/partners.html">Партнёрская программа</a>
+      <a href="mailto:timsocion@gmail.com">Контакты</a>
+    </div>
+    <a class="util-cta" href="/quiz.html?lang=ru">Пройти сканер</a>
   </div>
-  <div class="vs">✦</div>
-  <div class="selector-block">
-    <div class="selector-label">Второй звёздный тип</div>
-    <select id="type2"></select>
+  <div class="wrap navrow">
+    <a class="wordmark" href="/?lang=ru"><b>StarSeed</b> <span>Intelligence</span></a>
+    <nav class="nav" id="nav">
+      <a href="/ruflipbook.html">Типы</a>
+      <a href="/ruconnections.html">Отношения</a>
+      <a href="/quiz.html?lang=ru#bond">Калькулятор связи</a>
+      <a href="/?lang=ru#readings">Разборы</a>
+      <a href="/?lang=ru#practitioners">Специалистам</a>
+      <a href="https://twinfrequency.io">Приложение TwinF</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">&#9776;</button>
   </div>
-</div>
+</header>
 
-<button class="calc-btn" onclick="calculate()">Показать связь</button>
+<main class="bp">
+<section class="bp-dark bp-pick">
+  <div class="wrap">
+    <p class="eyebrow">StarSeed Soul · Звёздное происхождение</p>
+    <h1 class="h1">Калькулятор связи душ</h1>
+    <p class="lead">Как разные звёздные души ведут себя в отношениях</p>
+    <p class="intro">Выберите любые два типа и посмотрите, что происходит между ними: где легко, где трудно и почему. Это можно читать как наблюдение за звёздными душами вообще. А можно подставить себя и близкого человека. Свой звёздный тип и звёздный тип партнёра можно узнать в <a href="quizru.html">звёздном сканере</a>.</p>
+    <div class="selectors">
+      <div class="selector-block">
+        <img class="face" id="face1" alt="" width="150" height="150">
+        <label class="selector-label" for="type1">Первый звёздный тип</label>
+        <select id="type1"></select>
+      </div>
+      <div class="vs" aria-hidden="true">✦</div>
+      <div class="selector-block">
+        <img class="face" id="face2" alt="" width="150" height="150">
+        <label class="selector-label" for="type2">Второй звёздный тип</label>
+        <select id="type2"></select>
+      </div>
+    </div>
+    <button class="btn btn-lime" onclick="calculate()">Показать связь</button>
+  </div>
+</section>
 
 <div id="result">
-  <div class="bond-banner">
-    <div class="bond-symbol" id="bondSymbol"></div>
-    <div class="bond-name" id="bondName"></div>
-    <div class="bond-tension" id="bondTension"></div>
-  </div>
-
-  <div class="tension-wrap">
-    <div class="tension-label">Напряжение связи</div>
-    <div class="tension-bar-bg">
-      <div class="tension-bar-fill" id="tensionFill"></div>
-    </div>
-    <div class="tension-pct" id="tensionPct"></div>
-  </div>
-
-  <div class="merged-wrap">
-    <canvas id="mergedCrystal" width="420" height="240"></canvas>
-    <div class="merged-labels">
-      <div class="merged-label">
-        <div class="crystal-name" id="cname1"></div>
-        <div class="crystal-tagline" id="ctagline1"></div>
+  <section class="bp-dark bp-shape">
+    <div class="wrap">
+      <div>
+        <canvas id="mergedCrystal" width="800" height="800" aria-hidden="true"></canvas>
+        <div class="merged-labels">
+          <div><div class="crystal-name" id="cname1"></div><div class="crystal-tagline" id="ctagline1"></div></div>
+          <div><div class="crystal-name" id="cname2"></div><div class="crystal-tagline" id="ctagline2"></div></div>
+        </div>
       </div>
-      <div class="merged-label">
-        <div class="crystal-name" id="cname2"></div>
-        <div class="crystal-tagline" id="ctagline2"></div>
+      <div class="bp-sum">
+        <div class="bond-symbol" id="bondSymbol"></div>
+        <h2 class="bond-name" id="bondName"></h2>
+        <div class="tension-wrap">
+          <div class="tension-row"><span>Напряжение связи</span><span class="tension-pct" id="tensionPct"></span></div>
+          <div class="tension-bar-bg"><div class="tension-bar-fill" id="tensionFill"></div></div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="func-grid" id="funcGrid"></div>
-
-  <div class="bond-desc">
-    <h3>Чтение связи</h3>
-    <p id="bondWhy"></p>
-    <p id="bondHow" class="blurred"></p>
-    <a id="bondUnlock" href="https://t.me/starseedsoul_bot?start=para" class="bond-unlock" target="_blank" rel="noopener">✦ &nbsp; Узнать про вашу пару в Telegram &nbsp; ✦</a>
-    <a id="bondPersonal" href="https://t.me/alexandra_source" class="bond-unlock bond-unlock-2" target="_blank" rel="noopener">Личное чтение пары</a>
-  </div>
-
-  <div class="cert" id="certBox">
-    <h3>Именной сертификат связи</h3>
-    <div class="cert-note">Создаётся в вашем браузере. Имена никуда не отправляются.</div>
-    <div class="cert-names">
-      <input id="certName1" type="text" maxlength="18" placeholder="Первое имя" autocomplete="off">
-      <input id="certName2" type="text" maxlength="18" placeholder="Второе имя" autocomplete="off">
+  <section class="bp-read">
+    <div class="wrap">
+      <div class="bond-desc">
+        <h2>Чтение связи</h2>
+        <p id="bondWhy"></p>
+        <p id="bondHow" class="blurred"></p>
+        <div class="bp-actions"><a id="bondUnlock" href="https://t.me/starseedsoul_bot?start=para" class="btn btn-lime" target="_blank" rel="noopener">Узнать про вашу пару в Telegram</a>
+        <a id="bondPersonal" href="https://t.me/alexandra_source" class="btn btn-ghost" target="_blank" rel="noopener">Личное чтение пары</a></div>
+      </div>
     </div>
-    <canvas id="certCanvas" width="1080" height="1920"></canvas>
-    <button class="cert-btn" id="certDownload" type="button">Поделиться связью</button>
-  </div>
+  </section>
+  <div class="wrap"><div class="func-grid" id="funcGrid"></div></div>
 
-  <div class="result-footer">StarSeed Soul · Матрица связи душ</div>
-
-  <div class="nav-row">
-    <a href="quizru.html" class="btn-gold">Узнать свой звёздный тип</a>
-    <a href="ru.html" class="btn-gold">← StarSeed Soul</a>
-  </div>
+  <section class="cert" id="certBox">
+    <div class="wrap">
+      <h2>Именной сертификат связи</h2>
+      <p class="cert-note">Создаётся в вашем браузере. Имена никуда не отправляются.</p>
+      <div class="cert-names">
+        <input aria-label="Первое имя" id="certName1" type="text" maxlength="18" placeholder="Первое имя" autocomplete="off">
+        <input aria-label="Второе имя" id="certName2" type="text" maxlength="18" placeholder="Второе имя" autocomplete="off">
+      </div>
+      <canvas id="certCanvas" width="1080" height="1920"></canvas>
+      <button class="btn btn-blue" id="certDownload" type="button">Поделиться связью</button>
+    </div>
+  </section>
+  <div class="bp-end"><a class="btn btn-ghost" href="quizru.html">Узнать свой звёздный тип</a></div>
 </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <a class="wordmark" href="/?lang=ru"><b>StarSeed</b> <span>Intelligence</span></a>
+        <p class="footer-tag">24 звёздных типа, 10 типов связи и одна карта, которая возвращает вас к себе.</p>
+      </div>
+      <div><h4>Система</h4>
+        <a href="/ruflipbook.html">Все 24 типа</a>
+        <a href="/ruconnections.html">Типы связи</a>
+        <a href="/quiz.html?lang=ru#bond">Калькулятор связи</a></div>
+      <div><h4>Сотрудничество</h4>
+        <a href="/partners.html">Партнёрская программа</a>
+        <a href="mailto:timsocion@gmail.com?subject=Origin%20Reader%20training">Обучение для специалистов</a></div>
+      <div><h4>Будем на связи</h4>
+        <a href="https://instagram.com/starseedsoul.type">Instagram</a>
+        <a href="https://t.me/starseedsoul">Telegram</a>
+        <a href="mailto:timsocion@gmail.com">Написать Александре</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 StarSeed Intelligence · Alexandra · <a href="https://www.starseedsoultype.com/privacy.html" style="display:inline">Конфиденциальность</a> · <a href="https://www.starseedsoultype.com/terms.html" style="display:inline">Условия</a></div>
+  </div>
+</footer>
+<script>document.getElementById('menuBtn').onclick=()=>document.getElementById('nav').classList.toggle('open');</script>
 
 <script>
 // ── DATA ─────────────────────────────────────────────────────────────────────
@@ -407,12 +220,11 @@ function blendColors(axes) {
 function drawMergedCrystals(t1, t2, bondName) {
   const canvas = document.getElementById('mergedCrystal');
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  const K = 4, W = canvas.width / K, H = canvas.height / K;
   const cx = W/2, cy = H/2;
+  ctx.setTransform(K,0,0,K,0,0);
 
   ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = '#0A0A0A';
-  ctx.fillRect(0,0,W,H);
 
   const blend1 = blendColors(t1.axes);
   const blend2 = blendColors(t2.axes);
@@ -749,16 +561,14 @@ async function calculate() {
   // Bond banner
   document.getElementById('bondSymbol').textContent = v.sym;
   document.getElementById('bondName').textContent = v.verdict;
-  document.getElementById('bondName').style.color = v.color;
-  document.getElementById('bondTension').textContent = `Напряжение: ${v.tension}%`;
 
   // Tension bar
   const fill = document.getElementById('tensionFill');
   const pct = v.tension;
-  const barColor = pct <= 25 ? '#88ccaa' : pct <= 50 ? '#C9A96E' : pct <= 75 ? '#cc9966' : '#cc7766';
+  const barColor = pct <= 25 ? '#7FE0C8' : pct <= 50 ? '#AFFC41' : pct <= 75 ? '#F2B35E' : '#E9806E';
   fill.style.width = pct + '%';
   fill.style.background = `linear-gradient(90deg, ${barColor}88, ${barColor})`;
-  document.getElementById('tensionPct').textContent = `${pct}% напряжения`;
+  document.getElementById('tensionPct').textContent = pct + '%';
 
   // Merged crystal
   drawMergedCrystals({ axes: v.axes[0] }, { axes: v.axes[1] }, v.verdict);
@@ -817,7 +627,17 @@ function populateSelects() {
   });
 }
 
+// Faces of the chosen types: always a woman and a man
+function showFaces() {
+  [['type1','face1','f'],['type2','face2','m']].forEach(([sel, img, g]) => {
+    const t = TYPES[document.getElementById(sel).value];
+    document.getElementById(img).src = 'origins/' + t.en.toLowerCase().replace(/ /g, '-') + '-' + g + '.jpg';
+  });
+}
+
 populateSelects();
+['type1','type2'].forEach(id => document.getElementById(id).addEventListener('change', showFaces));
+showFaces();
 </script>
 
 </body>
