@@ -559,17 +559,10 @@ Beacon of Grace, Starseed Races
 ```
 
 - Saga images (live at /blog/img/saga/<file>; inside a blog article write src="img/saga/<file>"):
-  - epsilon-eridan-woman-card.webp | card-en | alt: Epsilon Eridan woman, StarSeedSoul portrait card
-  - epsilon-eridan-woman-expressions.webp | sheet | alt: Six facial expressions of an Epsilon Eridan woman
-  - epsilon-eridan-man-expressions.webp | sheet | alt: Six facial expressions of an Epsilon Eridan man
-  - epsilon-eridan-woman-dress-expressions.webp | sheet | alt: Six facial expressions of an Epsilon Eridan woman in a long dress
-  - epsilon-eridan-woman-portrait.webp | portrait | alt: Portrait of an Epsilon Eridan woman with amber eyes
-  - epsilon-eridan-man-portrait.webp | portrait | alt: Portrait of an Epsilon Eridan man
-  - epsilon-eridan-woman-dress-portrait.webp | portrait | alt: Portrait of an Epsilon Eridan woman in a long dress with a crescent clasp
-  - epsilon-eridan-man-front-profile.webp | sheet | alt: Epsilon Eridan man, front and side view
-  - epsilon-eridan-woman-front-profile.webp | sheet | alt: Epsilon Eridan woman, front and side view
-  - epsilon-eridan-woman-dress-front-profile.webp | sheet | alt: Epsilon Eridan woman in a long dress, front and side view
-  - epsilon-eridan-woman-crystal.webp | scene | alt: An Epsilon Eridan woman draws a glowing crystal toward her hand with thought
+  - epsilon-eridan-woman-untangling.webp | scene | 1600x736 | alt: An Epsilon Eridan woman patiently untangles a knotted blue rope
+  - epsilon-eridan-man-clockwork-bird.webp | scene | 1600x736 | alt: An Epsilon Eridan man repairs a wooden clockwork bird
+  - epsilon-eridan-woman-glowing-crystal.webp | scene | 1600x736 | alt: A friend leans in to look at the glowing crystal above an Epsilon Eridan woman’s hand
+  - epsilon-eridan-man-toy-boat.webp | scene | 1600x736 | alt: An Epsilon Eridan man and a woman with blue skin and a pearl crown build a small sailing boat together
 
 ## Atlantean
 - Common search wording: atlantean starseed

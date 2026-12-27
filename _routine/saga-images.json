@@ -154,80 +154,31 @@
   "kb": 61
  },
  {
-  "file": "epsilon-eridan-woman-card.webp",
+  "file": "epsilon-eridan-woman-untangling.webp",
   "type": "epsilon-eridan",
-  "kind": "card-en",
-  "alt": "Epsilon Eridan woman, StarSeedSoul portrait card",
-  "kb": 56
+  "kind": "scene",
+  "alt": "An Epsilon Eridan woman patiently untangles a knotted blue rope",
+  "kb": 30
  },
  {
-  "file": "epsilon-eridan-woman-expressions.webp",
+  "file": "epsilon-eridan-man-clockwork-bird.webp",
   "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Six facial expressions of an Epsilon Eridan woman",
-  "kb": 56
- },
- {
-  "file": "epsilon-eridan-man-expressions.webp",
-  "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Six facial expressions of an Epsilon Eridan man",
-  "kb": 43
- },
- {
-  "file": "epsilon-eridan-woman-dress-expressions.webp",
-  "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Six facial expressions of an Epsilon Eridan woman in a long dress",
-  "kb": 51
- },
- {
-  "file": "epsilon-eridan-woman-portrait.webp",
-  "type": "epsilon-eridan",
-  "kind": "portrait",
-  "alt": "Portrait of an Epsilon Eridan woman with amber eyes",
+  "kind": "scene",
+  "alt": "An Epsilon Eridan man repairs a wooden clockwork bird",
   "kb": 27
  },
  {
-  "file": "epsilon-eridan-man-portrait.webp",
-  "type": "epsilon-eridan",
-  "kind": "portrait",
-  "alt": "Portrait of an Epsilon Eridan man",
-  "kb": 22
- },
- {
-  "file": "epsilon-eridan-woman-dress-portrait.webp",
-  "type": "epsilon-eridan",
-  "kind": "portrait",
-  "alt": "Portrait of an Epsilon Eridan woman in a long dress with a crescent clasp",
-  "kb": 25
- },
- {
-  "file": "epsilon-eridan-man-front-profile.webp",
-  "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Epsilon Eridan man, front and side view",
-  "kb": 18
- },
- {
-  "file": "epsilon-eridan-woman-front-profile.webp",
-  "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Epsilon Eridan woman, front and side view",
-  "kb": 17
- },
- {
-  "file": "epsilon-eridan-woman-dress-front-profile.webp",
-  "type": "epsilon-eridan",
-  "kind": "sheet",
-  "alt": "Epsilon Eridan woman in a long dress, front and side view",
-  "kb": 24
- },
- {
-  "file": "epsilon-eridan-woman-crystal.webp",
+  "file": "epsilon-eridan-woman-glowing-crystal.webp",
   "type": "epsilon-eridan",
   "kind": "scene",
-  "alt": "An Epsilon Eridan woman draws a glowing crystal toward her hand with thought",
-  "kb": 28
+  "alt": "A friend leans in to look at the glowing crystal above an Epsilon Eridan woman’s hand",
+  "kb": 35
+ },
+ {
+  "file": "epsilon-eridan-man-toy-boat.webp",
+  "type": "epsilon-eridan",
+  "kind": "scene",
+  "alt": "An Epsilon Eridan man and a woman with blue skin and a pearl crown build a small sailing boat together",
+  "kb": 43
  }
 ]
