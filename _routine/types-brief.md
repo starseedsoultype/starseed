@@ -64,8 +64,10 @@ Nibiruan Council, The Felines, the Lion People
 ```
 
 - Saga images (live at /blog/img/saga/<file>; inside a blog article write src="img/saga/<file>"):
-  - siriusian-woman-card.webp | card-en | alt: Siriusian woman, StarSeedSoul portrait card
-  - siriusian-woman-card-ru.webp | card-ru | alt: Siriusian woman, StarSeedSoul portrait card (Russian text)
+  - siriusian-woman-with-friends.webp | scene | 1600x736 | alt: A Siriusian woman in a pearl crown laughs with her arms around two friends
+  - siriusian-man-red-kite.webp | scene | 1600x736 | alt: A Siriusian man hands a red kite to a smiling friend
+  - siriusian-couple-sea-pets.webp | scene | 1600x736 | alt: A Siriusian woman and man sit by a warm sea with three small colorful pets
+  - siriusian-woman-friend-scroll.webp | scene | 1600x736 | alt: A Siriusian woman in a pearl crown talks with a man who holds a rolled scroll
 
 ## Pleiadian
 - Common search wording: pleiadian starseed

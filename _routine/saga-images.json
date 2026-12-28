@@ -140,18 +140,32 @@
   "kb": 56
  },
  {
-  "file": "siriusian-woman-card.webp",
+  "file": "siriusian-woman-with-friends.webp",
   "type": "siriusian",
-  "kind": "card-en",
-  "alt": "Siriusian woman, StarSeedSoul portrait card",
-  "kb": 53
+  "kind": "scene",
+  "alt": "A Siriusian woman in a pearl crown laughs with her arms around two friends",
+  "kb": 46
  },
  {
-  "file": "siriusian-woman-card-ru.webp",
+  "file": "siriusian-man-red-kite.webp",
   "type": "siriusian",
-  "kind": "card-ru",
-  "alt": "Siriusian woman, StarSeedSoul portrait card (Russian text)",
-  "kb": 61
+  "kind": "scene",
+  "alt": "A Siriusian man hands a red kite to a smiling friend",
+  "kb": 45
+ },
+ {
+  "file": "siriusian-couple-sea-pets.webp",
+  "type": "siriusian",
+  "kind": "scene",
+  "alt": "A Siriusian woman and man sit by a warm sea with three small colorful pets",
+  "kb": 80
+ },
+ {
+  "file": "siriusian-woman-friend-scroll.webp",
+  "type": "siriusian",
+  "kind": "scene",
+  "alt": "A Siriusian woman in a pearl crown talks with a man who holds a rolled scroll",
+  "kb": 49
  },
  {
   "file": "epsilon-eridan-woman-untangling.webp",
