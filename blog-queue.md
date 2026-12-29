@@ -28,6 +28,7 @@ To change the order, move lines. To skip an article, delete its line.
 - [x] signs-you-are-a-starseed | Signs You Are a Starseed, and Which Ones Actually Tell You Something | What are the signs that you are a starseed? / Am I a starseed? / Which starseed signs are real?
 - [x] why-do-i-feel-different-from-everyone | Why Do I Feel So Different From Everyone Around Me? | Why do I feel so different from everyone? / Why do I feel like I do not belong anywhere? / Is something wrong with me or am I just wired differently?
 - [x] sirian-starseed | Sirian (Siriusian) Starseed: Traits, Myths and the Real Pattern | What are the traits of a Sirian starseed? / What do the stories say about Sirian starseeds? / How do I know if I am a Sirian starseed? / What is hard for Sirian starseeds? | TYPE: Siriusian
+- [x] why-does-my-twin-flame-trigger-my-wounds | Why Does My Twin Flame Trigger My Deepest Wounds? | Is this connection helping me grow or hurting me? / Why does this relationship bring up so much pain? / Why does my twin flame trigger my deepest wounds?
 
 ## Queue
 Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
@@ -37,7 +38,6 @@ Broad lines (from 26.11.2026, Olesya's plan; updated 04.12.2026):
 - Twin flame articles: keep the connection-frequency section and the Bond box.
 - Never expose the typology mechanics.
 
-- [ ] why-does-my-twin-flame-trigger-my-wounds | Why Does My Twin Flame Trigger My Deepest Wounds? | Is this connection helping me grow or hurting me? / Why does this relationship bring up so much pain? / Why does my twin flame trigger my deepest wounds?
 - [ ] andromedan-starseed | Andromedan Starseed: Traits, Myths and the Real Pattern | What are the traits of an Andromedan starseed? / What do the stories say about Andromedan starseeds? / How do I know if I am an Andromedan starseed? / What is hard for Andromedan starseeds? | TYPE: Andromedan
 - [ ] my-child-is-nothing-like-me | My Child Is Nothing Like Me. How Do I Understand Them? | How do I understand a child who is nothing like me? / Why does my child react so differently from me? / How do I stop trying to make my child more like me?
 - [ ] lyran-starseed | Lyran Starseed: Traits, Myths and the Real Pattern | What are the traits of a Lyran starseed? / What do the stories say about Lyran starseeds? / How do I know if I am a Lyran starseed? / What is hard for Lyran starseeds? | TYPE: Lyran
