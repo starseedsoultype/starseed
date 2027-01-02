@@ -120,7 +120,7 @@ const SB='https://pewgupxikbswhaqxjrwk.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBld2d1cHhpa2Jzd2hhcXhqcndrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUyNjY0MTEsImV4cCI6MjA5MDg0MjQxMX0.rQIz0R_4Oz6VqHgSvjx9YAtF8BojdcMU7RcqDiVP1NU';
 const sid=Math.random().toString(36).slice(2)+Date.now().toString(36);
 const params=new URLSearchParams(location.search);
-const tg=params.get('tg')||'', oli=params.get('oli')||'';
+const tg=params.get('tg')||'';
 function ev(n){if(LIVE&&window.gtag)gtag('event',n,{page:location.pathname});}
 function post(path,body,auth){
   if(!LIVE)return;
@@ -206,7 +206,6 @@ function finish(){
     ev('ss_origin_quiz_completed');
     if(RU){resultRu();return;}
     if(tg){post('/functions/v1/bot-origin-capture',{token:tg,origin:origin.name});reveal();}
-    else if(oli){post('/functions/v1/oli-origin-capture',{token:oli,origin:origin.name});reveal();}
     else{$('ecSoulType').value=origin.name;ev('ss_origin_email_step_viewed');show('email');}
   }).catch(()=>{busy=false;$('quiz').innerHTML=L('<div class="q-in center"><h1 class="q-title">The portal flickered.</h1><p class="q-hint">Please check your connection and try again.</p><button class="btn btn-lime again">Try again</button></div>','<div class="q-in center"><h1 class="q-title">Портал мигнул.</h1><p class="q-hint">Проверьте соединение и попробуйте ещё раз.</p><button class="btn btn-lime again">Попробовать ещё раз</button></div>');});
 }
@@ -295,8 +294,7 @@ function offerHTML(n){
 
 function result(){
   const o=origin,s=slug(o.name);
-  $('result').innerHTML=`${oli?'<div class="oli">Oli now knows your Origin. <a href="https://twinfrequency.io/oli/">Return to Oli</a></div>':''}
-  <div class="res-hero dark"><div class="wrap">
+  $('result').innerHTML=`<div class="res-hero dark"><div class="wrap">
     <div><p class="res-eyebrow">Your origin has been revealed</p><h1 class="h1" tabindex="-1">${esc(o.name)}</h1><p class="lead">${esc(plain(o.resonance))}</p></div>
     <div class="pair"><img src="origins/${s}-f.jpg" alt=""><img src="origins/${s}-m.jpg" alt=""></div>
   </div></div>
