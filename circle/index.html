@@ -174,7 +174,7 @@ footer a{color:var(--ice);margin:0 12px;display:inline-block;padding:6px 0}
 
 <section class="join" id="join"><div class="wrap">
   <h2>Join a circle</h2>
-  <p class="intro">The first circle is on Saturday, January 9, at 8 pm New York time. We meet by video call, in English. Leave your name and email, and I will send you the link.</p>
+  <p class="intro"><span id="when">We meet every Saturday at 8 pm New York time.</span> The circle is a video call, in English. Leave your name and email, and I will send you the link.</p>
   <form id="form" novalidate>
     <label>Name<input name="name" autocomplete="given-name" maxlength="80" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
@@ -202,6 +202,9 @@ if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(e.isIntersecting){var t=e.target;io.unobserve(t);setTimeout(function(){t.classList.add('open')},180*n++);}})},{threshold:.3});
   els.forEach(function(e){io.observe(e)});
 }else els.forEach(function(e){e.classList.add('open')});
+
+/* the next circle with a free place: the date changes by itself every week */
+fetch('https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/circle-series?next=en').then(function(r){return r.ok?r.json():0}).then(function(n){if(n&&n.day)document.getElementById('when').textContent='The next circle is on Saturday, '+n.day+', at 8 pm New York time.'}).catch(function(){});
 
 /* sign-up: saved in the database and emailed to Alexandra */
 var ENDPOINT='https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/circle-join';

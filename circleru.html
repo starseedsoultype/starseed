@@ -174,7 +174,7 @@ footer a{color:var(--ice);margin:0 12px;display:inline-block;padding:6px 0}
 
 <section class="join" id="join"><div class="wrap">
   <h2>Записаться в круг</h2>
-  <p class="intro">Первый круг на русском пройдёт в воскресенье, 17 января, в 15:00 по Москве. Встречаемся по видео, примерно на два часа. Оставьте имя и почту, и я пришлю вам ссылку.</p>
+  <p class="intro"><span id="when">Круг на русском проходит каждое воскресенье в 15:00 по Москве.</span> Встречаемся по видео, примерно на два часа. Оставьте имя и почту, и я пришлю вам ссылку.</p>
   <form id="form" novalidate>
     <label>Имя<input name="name" autocomplete="given-name" maxlength="80" required></label>
     <label>Почта<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
@@ -203,6 +203,9 @@ if('IntersectionObserver' in window){
   els.forEach(function(e){io.observe(e)});
 }else els.forEach(function(e){e.classList.add('open')});
 
+/* the next circle with a free place: the date changes by itself every week */
+fetch('https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/circle-series?next=ru').then(function(r){return r.ok?r.json():0}).then(function(n){if(n&&n.day)document.getElementById('when').textContent='Ближайший круг на русском пройдёт в воскресенье, '+n.day+', в 15:00 по Москве.'}).catch(function(){});
+
 /* sign-up: saved in the database and emailed to Alexandra */
 var ENDPOINT='https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/circle-join';
 var f=document.getElementById('form'),err=document.getElementById('err');
@@ -211,7 +214,7 @@ f.addEventListener('submit',async function(ev){
   var d=Object.fromEntries(new FormData(f));
   if(!d.name.trim()){err.textContent='Напишите, пожалуйста, своё имя.';f.elements.name.focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())){err.textContent='Проверьте, пожалуйста, адрес почты.';f.elements.email.focus();return}
-  d.place=('RU 17.01 '+d.place.trim()).trim(); /* marks the Russian circle in the list */
+  d.place=('RU '+d.place.trim()).trim(); /* marks the Russian circle in the list */
   var b=f.querySelector('button');b.disabled=true;b.textContent='Отправляю...';
   try{
     var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;
